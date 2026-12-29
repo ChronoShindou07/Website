@@ -260,8 +260,12 @@ const NavLink = ({ icon, text, pageId, isMobile, onClick }) => (
 
 
 // Image Carousel Component for the Hero Section
-const ImageCarousel = ({ images, currentIndex }) => {
+const ImageCarousel = ({ images, currentIndex, animate = true, onSlideEnd }) => {
   const [imageLoadError, setImageLoadError] = useState(false);
+
+  // A copy of the first photo sits at the end, so the slideshow keeps moving
+  // forward from the last photo to the first instead of rewinding through all.
+  const slides = images.length > 1 ? [...images, images[0]] : images;
 
   if (images.length === 0) {
     return (
@@ -275,12 +279,16 @@ const ImageCarousel = ({ images, currentIndex }) => {
     <div className="relative w-full h-full overflow-hidden">
       {/* Slides Container */}
       <div
-        className="flex h-full transition-transform duration-1000 ease-in-out"
+        className={`flex h-full ${animate ? 'transition-transform duration-1000 ease-in-out' : ''}`}
         style={{ transform: `translateX(-${currentIndex * 100}%)` }}
+        onTransitionEnd={(e) => {
+          if (e.target === e.currentTarget && e.propertyName === 'transform' && onSlideEnd) onSlideEnd();
+        }}
       >
-        {images.map((image, index) => {
+        {slides.map((image, index) => {
+          const isLoopCopy = index >= images.length;
           return (
-            <div key={index} className="relative flex-shrink-0 w-full h-full">
+            <div key={index} className="relative flex-shrink-0 w-full h-full" aria-hidden={isLoopCopy ? 'true' : undefined}>
               {/* Soft blurred copy fills any empty space around the photo */}
               <img
                 src={image}
@@ -291,7 +299,7 @@ const ImageCarousel = ({ images, currentIndex }) => {
               {/* The whole photo, never cropped, whatever its shape or the screen size */}
               <img
                 src={image}
-                alt={`Golu Gehlot, photo ${index + 1}`}
+                alt={isLoopCopy ? '' : `Golu Gehlot, photo ${index + 1}`}
                 className="relative w-full h-full object-contain"
                 onError={(e) => {
                   hideBrokenImage(e);
@@ -320,22 +328,55 @@ const ImageCarousel = ({ images, currentIndex }) => {
 
 // Hero Section (Homepage content only)
 const Hero = ({ setCurrentPage }) => {
-    const [currentImageIndex, setCurrentImageIndex] = useState(0); // State for current image index
+    // Position in the slideshow: 0 .. n, where n is the copy of the first photo
+    const [currentImageIndex, setCurrentImageIndex] = useState(0);
+    const [animate, setAnimate] = useState(true); // off only for the invisible jump back to the start
     const autoCycleTimerRef = useRef(null); // Ref to hold the auto-cycle interval ID
 
     // The slideshow's photos are listed in content.js (slideshowPhotos)
     const heroImages = slideshowPhotos.map((file) => `${base}images/${file}`);
+    const n = heroImages.length;
 
     const startAutoCycle = useCallback(() => {
         // Clear any existing interval to prevent multiple timers
         if (autoCycleTimerRef.current) {
             clearInterval(autoCycleTimerRef.current);
         }
+        if (n < 2) return;
 
         autoCycleTimerRef.current = setInterval(() => {
-            setCurrentImageIndex((prevIndex) => (prevIndex + 1) % heroImages.length);
+            // Always move forward; the copy of the first photo comes after the last
+            setCurrentImageIndex((prevIndex) => Math.min(prevIndex + 1, n));
         }, 4000); // Auto-cycle every 4 seconds
-    }, [heroImages.length]); // Recreate if number of images changes
+    }, [n]); // Recreate if number of images changes
+
+    // Once the slide onto the copy of the first photo has finished, jump to the
+    // real first photo without animation. They look identical, so nobody sees it.
+    useEffect(() => {
+        if (n > 1 && currentImageIndex === n) {
+            const timer = setTimeout(() => {
+                setAnimate(false);
+                setCurrentImageIndex(0);
+            }, 1500); // backup only: normally handleSlideEnd below does this first
+            return () => clearTimeout(timer);
+        }
+    }, [currentImageIndex, n]);
+
+    // Called by the carousel when a slide has fully finished moving
+    const handleSlideEnd = () => {
+        if (n > 1 && currentImageIndex === n) {
+            setAnimate(false);
+            setCurrentImageIndex(0);
+        }
+    };
+
+    // Turn the slide animation back on after the jump has been drawn
+    useEffect(() => {
+        if (!animate) {
+            const frame = requestAnimationFrame(() => requestAnimationFrame(() => setAnimate(true)));
+            return () => cancelAnimationFrame(frame);
+        }
+    }, [animate]);
 
     useEffect(() => {
         // Start auto-cycling when component mounts
@@ -362,11 +403,23 @@ const Hero = ({ setCurrentPage }) => {
     };
 
     const goToNextImage = () => {
-      handleManualImageChange((currentImageIndex + 1) % heroImages.length);
+      if (n < 2 || currentImageIndex >= n) return; // already sliding into the first photo
+      handleManualImageChange(currentImageIndex + 1);
     };
 
     const goToPreviousImage = () => {
-      handleManualImageChange((currentImageIndex - 1 + heroImages.length) % heroImages.length);
+      if (n < 2) return;
+      if (currentImageIndex === 0 || currentImageIndex === n) {
+        // Stand on the copy of the first photo (looks the same), then slide back to the last photo
+        setAnimate(false);
+        setCurrentImageIndex(n);
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          setAnimate(true);
+          handleManualImageChange(n - 1);
+        }));
+        return;
+      }
+      handleManualImageChange(currentImageIndex - 1);
     };
 
 
@@ -382,7 +435,7 @@ const Hero = ({ setCurrentPage }) => {
                             key={index}
                             src={image}
                             alt=""
-                            className={`absolute inset-0 w-full h-full object-cover blur-2xl scale-110 transition-opacity duration-1000 ${index === currentImageIndex ? 'opacity-60' : 'opacity-0'}`}
+                            className={`absolute inset-0 w-full h-full object-cover blur-2xl scale-110 transition-opacity duration-1000 ${index === currentImageIndex % n ? 'opacity-60' : 'opacity-0'}`}
                         />
                     ))}
                     <div className="absolute inset-0 bg-gray-950 bg-opacity-40" />
@@ -396,6 +449,8 @@ const Hero = ({ setCurrentPage }) => {
                             <ImageCarousel
                                 images={heroImages}
                                 currentIndex={currentImageIndex}
+                                animate={animate}
+                                onSlideEnd={handleSlideEnd}
                             />
 
                             {/* Navigation Buttons for Image Carousel */}

@@ -34,9 +34,7 @@ export const slideshowPhotos = [
   'iumrs-ica-2026-award.jpg',   // Outstanding Poster award, IUMRS-ICA 2026, Tainan
   'profile3.jpg',
   'taiwan-museum.jpg',
-  'profile5.jpg',               // EMSI conference
   'profile2.jpg',
-  'profile4.jpg',
   'iisc-main-building.jpg',     // IISc main building at night
 ];
 
