@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 
 // All lists (qualifications, awards, publications...) now live in content.js.
 // No database, no API keys: nothing for anyone to break into.
-import { email, links, slideshowPhotos, labGroupPhoto, qualifications, awards, conferences, publications as publicationList } from './content.js';
+import { email, links, slideshowPhotos, aboutPhoto, labGroupPhoto, qualifications, awards, conferences, publications as publicationList } from './content.js';
 
 // Works at any GitHub Pages address (e.g. /Website/), so images never break.
 const base = import.meta.env.BASE_URL;
@@ -570,7 +570,7 @@ const Hero = ({ setCurrentPage }) => {
                         <div className="flex flex-col md:flex-row items-center md:space-x-8">
                             <AnimatedContent delay={200} className="md:w-1/2 mb-8 md:mb-0">
                                 <img
-                                    src={`${base}images/profile1.jpg`}
+                                    src={`${base}images/${aboutPhoto}`}
                                     alt="Golu Gehlot's profile photo"
                                     className="rounded-lg shadow-md w-full h-auto object-cover"
                                     onError={hideBrokenImage}
@@ -624,7 +624,7 @@ const About = () => {
         <div className="flex flex-col md:flex-row items-center md:space-x-12">
           <AnimatedContent delay={200} className="md:w-1/2 mb-8 md:mb-0">
             <img
-              src={`${base}images/profile1.jpg`}
+              src={`${base}images/${aboutPhoto}`}
               alt="About Me"
               className="rounded-xl shadow-lg w-full h-auto transform hover:scale-105 transition-transform duration-500"
               onError={hideBrokenImage}

@@ -32,11 +32,12 @@ export const links = {
 // Remove location data from new photos before adding them.
 export const slideshowPhotos = [
   'iumrs-ica-2026-award.jpg',   // Outstanding Poster award, IUMRS-ICA 2026, Tainan
-  'profile3.jpg',
-  'taiwan-museum.jpg',
-  'profile2.jpg',
+  'taiwan-museum.jpg',          // museum in Taiwan (brown T-shirt)
   'iisc-main-building.jpg',     // IISc main building at night
 ];
+
+// Photo beside your bio on the About page and in "A Little About Me" on the home page
+export const aboutPhoto = 'taiwan-museum.jpg';
 
 // About page → Lab Affiliation photo ('' to hide it)
 export const labGroupPhoto = 'lab-group.jpg';
