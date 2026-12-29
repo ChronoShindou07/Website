@@ -9,6 +9,11 @@ updates:
     groups:
       all-packages:
         patterns: ['*']
+    ignore:
+      # Tailwind 4 removes styles this design uses (e.g. bg-opacity-*),
+      # so stay on Tailwind 3. Minor and patch updates still come through.
+      - dependency-name: tailwindcss
+        update-types: ['version-update:semver-major']
 
   - package-ecosystem: github-actions
     directory: /
