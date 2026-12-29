@@ -27,6 +27,22 @@ export const links = {
   superprof: 'https://www.superprof.co.in/dashboard.html/my-listings/10380797',
 };
 
+// Home page slideshow, in order. Files live in public/images/.
+// Any shape works: photos are always shown whole, never cropped.
+// Remove location data from new photos before adding them.
+export const slideshowPhotos = [
+  'iumrs-ica-2026-award.jpg',   // Outstanding Poster award, IUMRS-ICA 2026, Tainan
+  'profile3.jpg',
+  'taiwan-museum.jpg',
+  'profile5.jpg',               // EMSI conference
+  'profile2.jpg',
+  'profile4.jpg',
+  'iisc-main-building.jpg',     // IISc main building at night
+];
+
+// About page → Lab Affiliation photo ('' to hide it)
+export const labGroupPhoto = 'lab-group.jpg';
+
 // About page → Qualifications
 export const qualifications = [
   'PhD, Materials Science, Indian Institute of Science (IISc), Bangalore (2024 – present)',

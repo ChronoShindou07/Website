@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 
 // All lists (qualifications, awards, publications...) now live in content.js.
 // No database, no API keys: nothing for anyone to break into.
-import { email, links, qualifications, awards, conferences, publications as publicationList } from './content.js';
+import { email, links, slideshowPhotos, labGroupPhoto, qualifications, awards, conferences, publications as publicationList } from './content.js';
 
 // Works at any GitHub Pages address (e.g. /Website/), so images never break.
 const base = import.meta.env.BASE_URL;
@@ -323,10 +323,8 @@ const Hero = ({ setCurrentPage }) => {
     const [currentImageIndex, setCurrentImageIndex] = useState(0); // State for current image index
     const autoCycleTimerRef = useRef(null); // Ref to hold the auto-cycle interval ID
 
-    const heroImages = [
-      `${base}images/profile2.jpg`,
-      `${base}images/profile3.jpg`,
-    ];
+    // The slideshow's photos are listed in content.js (slideshowPhotos)
+    const heroImages = slideshowPhotos.map((file) => `${base}images/${file}`);
 
     const startAutoCycle = useCallback(() => {
         // Clear any existing interval to prevent multiple timers
@@ -636,6 +634,15 @@ const About = () => {
                 Visit Our Lab Website <span className="ml-2">↗</span>
               </a>
             </div>
+            {labGroupPhoto && (
+              <img
+                src={`${base}images/${labGroupPhoto}`}
+                alt="Group photo of the Extreme Environments Materials Lab, IISc Bangalore"
+                className="mt-8 rounded-xl shadow-lg w-full h-auto border border-gray-700"
+                loading="lazy"
+                onError={hideBrokenImage}
+              />
+            )}
           </AnimatedContent>
         </div>
 
