@@ -280,16 +280,25 @@ const ImageCarousel = ({ images, currentIndex }) => {
       >
         {images.map((image, index) => {
           return (
-            <img
-              key={index}
-              src={image}
-              alt={`Materials Engineer Image ${index + 1}`}
-              className="flex-shrink-0 w-full h-full object-cover object-center"
-              onError={(e) => {
-                hideBrokenImage(e);
-                setImageLoadError(true);
-              }}
-            />
+            <div key={index} className="relative flex-shrink-0 w-full h-full">
+              {/* Soft blurred copy fills any empty space around the photo */}
+              <img
+                src={image}
+                alt=""
+                aria-hidden="true"
+                className="absolute inset-0 w-full h-full object-cover blur-xl scale-110 opacity-60"
+              />
+              {/* The whole photo, never cropped, whatever its shape or the screen size */}
+              <img
+                src={image}
+                alt={`Golu Gehlot, photo ${index + 1}`}
+                className="relative w-full h-full object-contain"
+                onError={(e) => {
+                  hideBrokenImage(e);
+                  setImageLoadError(true);
+                }}
+              />
+            </div>
           );
         })}
       </div>
@@ -366,41 +375,56 @@ const Hero = ({ setCurrentPage }) => {
     return (
         <section id="hero" className="relative w-full min-h-screen bg-gray-950">
             {/* SECTION 1: Main Hero Content - This is where the background should be */}
-            <div className="relative z-10 min-h-screen flex items-center justify-center p-4">
-                {/* Removed MaterialSimulationBackground */}
-                {/* <MaterialSimulationBackground /> */}
-
-                {/* Image Carousel (full screen, behind content, spans this div) */}
-                <div className="absolute inset-0 z-0">
-                    <ImageCarousel
-                        images={heroImages}
-                        currentIndex={currentImageIndex}
-                    />
+            <div className="relative z-10 min-h-screen flex items-center justify-center p-4 overflow-hidden">
+                {/* Full-screen background: a blurred copy of the current photo, so the
+                    hero still feels like a photo backdrop without cropping anyone out */}
+                <div className="absolute inset-0 z-0" aria-hidden="true">
+                    {heroImages.map((image, index) => (
+                        <img
+                            key={index}
+                            src={image}
+                            alt=""
+                            className={`absolute inset-0 w-full h-full object-cover blur-2xl scale-110 transition-opacity duration-1000 ${index === currentImageIndex ? 'opacity-60' : 'opacity-0'}`}
+                        />
+                    ))}
+                    <div className="absolute inset-0 bg-gray-950 bg-opacity-40" />
                 </div>
 
-                {/* Navigation Buttons for Image Carousel (also relative to this div) */}
-                <div className="absolute inset-y-0 left-0 flex items-center z-20 px-4">
-                    <button
-                        onClick={goToPreviousImage}
-                        className="bg-black bg-opacity-50 text-white p-3 rounded-full hover:bg-opacity-75 transition duration-300 focus:outline-none"
-                        aria-label="Previous image"
-                    >
-                        &larr;
-                    </button>
-                </div>
-                <div className="absolute inset-y-0 right-0 flex items-center z-20 px-4">
-                    <button
-                        onClick={goToNextImage}
-                        className="bg-black bg-opacity-50 text-white p-3 rounded-full hover:bg-opacity-75 transition duration-300 focus:outline-none"
-                        aria-label="Next image"
-                    >
-                        &rarr;
-                    </button>
-                </div>
+                <div className="relative z-10 w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-5 gap-6 lg:gap-10 items-center">
+                    {/* Photo frame: the whole photo is always visible (beside the text on
+                        laptops, above it on phones) */}
+                    <AnimatedContent delay={0} className="lg:col-span-2 lg:order-2">
+                        <div className="relative w-full h-[50vh] lg:h-[75vh] rounded-xl overflow-hidden shadow-2xl border border-gray-700 bg-gray-900">
+                            <ImageCarousel
+                                images={heroImages}
+                                currentIndex={currentImageIndex}
+                            />
 
-                {/* Main Hero Content Overlay */}
-                <AnimatedContent delay={0} className="w-full relative z-10"> {/* Added relative z-10 to keep content on top */}
-                    <div className="bg-gray-800 bg-opacity-80 p-8 md:p-12 rounded-xl max-w-5xl mx-auto shadow-2xl backdrop-blur-sm text-white text-center border border-gray-700">
+                            {/* Navigation Buttons for Image Carousel */}
+                            <div className="absolute inset-y-0 left-0 flex items-center z-20 px-3">
+                                <button
+                                    onClick={goToPreviousImage}
+                                    className="bg-black bg-opacity-50 text-white p-3 rounded-full hover:bg-opacity-75 transition duration-300 focus:outline-none"
+                                    aria-label="Previous image"
+                                >
+                                    &larr;
+                                </button>
+                            </div>
+                            <div className="absolute inset-y-0 right-0 flex items-center z-20 px-3">
+                                <button
+                                    onClick={goToNextImage}
+                                    className="bg-black bg-opacity-50 text-white p-3 rounded-full hover:bg-opacity-75 transition duration-300 focus:outline-none"
+                                    aria-label="Next image"
+                                >
+                                    &rarr;
+                                </button>
+                            </div>
+                        </div>
+                    </AnimatedContent>
+
+                {/* Main Hero Content */}
+                <AnimatedContent delay={0} className="w-full relative z-10 lg:col-span-3 lg:order-1">
+                    <div className="bg-gray-800 bg-opacity-80 p-8 md:p-12 rounded-xl shadow-2xl backdrop-blur-sm text-white text-center border border-gray-700">
                         <AnimatedContent delay={100}>
                             <p className="text-lg text-blue-300 font-semibold mb-2 font-inter">Materials Sciences PhD student</p>
                         </AnimatedContent>
@@ -432,6 +456,7 @@ const Hero = ({ setCurrentPage }) => {
                         </AnimatedContent>
                     </div>
                 </AnimatedContent>
+                </div>
             </div>
 
             {/* SECTION 2: Brief Expertise & Research Highlights (on homepage) */}
