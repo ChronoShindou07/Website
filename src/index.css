@@ -66,3 +66,24 @@ button:focus-visible {
     background-color: #f9f9f9;
   }
 }
+
+/* ── Tailwind ────────────────────────────────────────────────────────────
+   The old site loaded Tailwind as a script from cdn.tailwindcss.com, which
+   let an outside server run code on your page. It is now built into the
+   site's own CSS. It sits after the rules above, exactly as the CDN's
+   styles did, so the page looks the same. */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Moved from the <style> tag in App.jsx ───────────────────────────────
+   The Inter font is now stored in the site itself (see main.jsx) instead of
+   being downloaded from Google Fonts. */
+.font-inter { font-family: 'Inter', sans-serif; }
+html, body, #root { /* Ensure html, body, and the root div take full height and width */
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden; /* Prevent horizontal scrolling */
+}

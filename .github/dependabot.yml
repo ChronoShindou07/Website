@@ -1,0 +1,16 @@
+# GitHub checks the site's packages and workflow actions every week and
+# opens a pull request when a safer version is available.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      all-packages:
+        patterns: ['*']
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

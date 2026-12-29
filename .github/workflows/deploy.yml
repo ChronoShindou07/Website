@@ -1,0 +1,59 @@
+# Builds the site and publishes it to GitHub Pages every time you push to main.
+# No tokens or keys are stored anywhere: GitHub gives this workflow a
+# short-lived permission that only works for publishing this one site.
+
+name: Publish website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# By default the workflow can only read the code.
+permissions:
+  contents: read
+
+# Never run two publishes at once.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # Installs the exact package versions in package-lock.json
+      - run: npm ci
+
+      # Fails if any known-vulnerable package is serious enough to matter
+      - run: npm audit --omit=dev --audit-level=high
+
+      # "npm run build" also runs the secret check first
+      - run: npm run build
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    # Only this job may publish, and only to Pages.
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

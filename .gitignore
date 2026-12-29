@@ -1,25 +1,28 @@
-# Logs
-logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
-
+# Installed packages and build output (GitHub builds these itself)
 node_modules
 dist
 dist-ssr
 *.local
 
-# Editor directories and files
+# Secrets: never commit these, whatever they are called
+.env
+.env.*
+*.env
+*.env.txt
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+credentials*.json
+serviceAccount*.json
+
+# Logs and editor files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 .idea
-.DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
-.env

@@ -1,12 +1,33 @@
-import React, { useState, useEffect, useRef, useCallback, Suspense, lazy } from 'react';
-// Removed THREE and OrbitControls imports as simulation is no longer used
-// import * as THREE from 'three';
-// import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 
-// Firebase imports
-import { initializeApp } from 'firebase/app';
-import { getAuth, signInAnonymously, onAuthStateChanged, signInWithCustomToken } from 'firebase/auth';
-import { getFirestore, collection, onSnapshot, query, doc, getDoc } from 'firebase/firestore';
+// All lists (qualifications, awards, publications...) now live in content.js.
+// No database, no API keys: nothing for anyone to break into.
+import { email, links, qualifications, awards, conferences, publications as publicationList } from './content.js';
+
+// Works at any GitHub Pages address (e.g. /Website/), so images never break.
+const base = import.meta.env.BASE_URL;
+
+// If a photo fails to load, just hide it (no images from outside servers).
+const hideBrokenImage = (e) => {
+  e.currentTarget.style.visibility = 'hidden';
+};
+
+// "Journal, Vol. X, No. Y, pp. Z (2026)." Skips whatever isn't filled in.
+const formatCitation = (pub) => {
+  const parts = [];
+  if (pub.journal) parts.push(pub.journal);
+  if (pub.volume) parts.push(`Vol. ${pub.volume}`);
+  if (pub.number) parts.push(`No. ${pub.number}`);
+  if (pub.pages) parts.push(`pp. ${pub.pages}`);
+  if (pub.article) parts.push(`Article ${pub.article}`);
+  let text = parts.join(', ');
+  if (pub.year) text += ` (${pub.year})`;
+  if (pub.status) text += text ? ` (${pub.status})` : pub.status;
+  return text ? `${text}.` : '';
+};
+
+// Only allow normal https links from content.js.
+const safeUrl = (url) => (typeof url === 'string' && /^https:\/\//.test(url) ? url : undefined);
 
 // Importing icons from lucide-react (simulated for Canvas environment)
 const Home = (props) => (
@@ -265,10 +286,8 @@ const ImageCarousel = ({ images, currentIndex }) => {
               alt={`Materials Engineer Image ${index + 1}`}
               className="flex-shrink-0 w-full h-full object-cover object-center"
               onError={(e) => {
-                e.target.onerror = null; // Prevent infinite loops if fallback also fails
-                e.target.src = `https://placehold.co/1920x1080/FF0000/FFFFFF?text=Error`; // Generic error placeholder
-                setImageLoadError(true); // Set error state to true
-                console.warn(`Error loading image ${image}. This often happens if the image is temporarily unavailable or there's a network issue. Error type: ${e.type || 'unknown'}`);
+                hideBrokenImage(e);
+                setImageLoadError(true);
               }}
             />
           );
@@ -296,8 +315,8 @@ const Hero = ({ setCurrentPage }) => {
     const autoCycleTimerRef = useRef(null); // Ref to hold the auto-cycle interval ID
 
     const heroImages = [
-      "/images/profile2.jpg",
-      "/images/profile3.jpg",
+      `${base}images/profile2.jpg`,
+      `${base}images/profile3.jpg`,
     ];
 
     const startAutoCycle = useCallback(() => {
@@ -473,10 +492,10 @@ const Hero = ({ setCurrentPage }) => {
                         <div className="flex flex-col md:flex-row items-center md:space-x-8">
                             <AnimatedContent delay={200} className="md:w-1/2 mb-8 md:mb-0">
                                 <img
-                                    src="/images/profile1.jpg" // Replace with your actual profile photo name
+                                    src={`${base}images/profile1.jpg`}
                                     alt="Golu Gehlot's profile photo"
                                     className="rounded-lg shadow-md w-full h-auto object-cover"
-                                    onError={(e) => { e.target.onerror = null; e.target.src = "https://placehold.co/400x300/334155/E2E8F0?text=Image+Not+Found"; }}
+                                    onError={hideBrokenImage}
                                 />
                             </AnimatedContent>
                             <AnimatedContent delay={300} className="md:w-1/2 text-lg text-gray-200 font-inter space-y-3">
@@ -493,7 +512,7 @@ const Hero = ({ setCurrentPage }) => {
                                 </p>
                                 <p>
                                     Beyond the lab, I enjoy exploring new hiking trails,
-                                    reading sci-fi and fantasy novels, computer gaing, football and contributing to open-source science projects.
+                                    reading sci-fi and fantasy novels, computer gaming, football and contributing to open-source science projects.
                                 </p>
                                 <button
                                     className="inline-flex items-center text-purple-400 hover:text-purple-300 transition-colors duration-200 font-semibold mt-4"
@@ -512,64 +531,9 @@ const Hero = ({ setCurrentPage }) => {
 
 
 // About Section
-const About = ({ db, currentAppId, userId }) => { // Added userId prop
-  const [aboutContent, setAboutContent] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-
-  useEffect(() => {
-    // Ensure db, currentAppId, and userId are available before attempting to fetch
-    if (!db || !currentAppId || !userId) {
-      console.log("About: Waiting for Firebase init or userId. db:", !!db, "appId:", !!currentAppId, "userId:", !!userId);
-      setLoading(false); // Set loading to false if dependencies are not ready
-      return;
-    }
-
-    console.log("About: Attempting to fetch data for appId:", currentAppId, "userId:", userId);
-    const aboutDocRef = doc(db, `artifacts/${currentAppId}/public/data/aboutContent/aboutData`);
-
-    const unsubscribe = onSnapshot(aboutDocRef, (docSnap) => {
-      if (docSnap.exists()) {
-        setAboutContent(docSnap.data());
-      } else {
-        console.warn("No 'aboutData' document found in Firestore. Please add data via Firebase console.");
-        setAboutContent({ qualifications: [], awards: [], publications: [], conferences: [] });
-      }
-      setLoading(false);
-    }, (err) => {
-      console.error("Error fetching about content:", err);
-      if (err.code === 'permission-denied') {
-        setError(
-          "Failed to load about content due to insufficient permissions. " +
-          "Please ensure your Firestore Security Rules are correctly set up to allow read access " +
-          `to 'artifacts/{appId}/public/data/aboutContent/aboutData' (replace {appId} with your actual app ID). ` +
-          "Refer to the Firebase console under 'Firestore Database' -> 'Rules' tab. " +
-          "Your current App ID is: " + currentAppId + ". Current User ID: " + userId
-        );
-      } else {
-        setError("Failed to load about content. Error: " + err.message);
-      }
-      setLoading(false);
-    });
-
-    return () => unsubscribe();
-  }, [db, currentAppId, userId]); // Depend on db, currentAppId, and userId
-
-  if (loading) {
-    return (
-      <section id="about" className="py-20 px-6 bg-gray-900 min-h-screen pt-20 flex items-center justify-center">
-        <div className="text-gray-400 text-xl">Loading About Me content...</div>
-      </section>
-    );
-  }
-
-  if (error) {
-    return (
-      <section id="about" className="py-20 px-6 bg-gray-900 min-h-screen pt-20 flex items-center justify-center">
-        <div className="text-red-400 text-xl text-center">{error}</div>
-      </section>
-    );
-  }
+const About = () => {
+  // Same shape as the old Firebase document, now read from content.js
+  const aboutContent = { qualifications, awards, publications: publicationList, conferences };
 
   return (
     <section id="about" className="py-20 px-6 bg-gray-900 min-h-screen pt-20">
@@ -582,10 +546,10 @@ const About = ({ db, currentAppId, userId }) => { // Added userId prop
         <div className="flex flex-col md:flex-row items-center md:space-x-12">
           <AnimatedContent delay={200} className="md:w-1/2 mb-8 md:mb-0">
             <img
-              src="/images/profile1.jpg"
+              src={`${base}images/profile1.jpg`}
               alt="About Me"
               className="rounded-xl shadow-lg w-full h-auto transform hover:scale-105 transition-transform duration-500"
-              onError={(e) => { e.target.onerror = null; e.target.src = "https://placehold.co/400x300/334155/E2E8F0?text=Image+Not+Found"; }}
+              onError={hideBrokenImage}
             />
           </AnimatedContent>
           <AnimatedContent delay={300} className="md:w-1/2 text-lg text-gray-200 space-y-4 font-inter">
@@ -601,27 +565,27 @@ const About = ({ db, currentAppId, userId }) => { // Added userId prop
             </p>
             <p>
              Beyond the lab, I enjoy exploring new hiking trails,
-             reading sci-fi and fantasy novels, computer gaing, football and contributing to open-source science projects.
+             reading sci-fi and fantasy novels, computer gaming, football and contributing to open-source science projects.
             </p>
             <div className="pt-4 flex space-x-4">
-              <a href="https://github.com/ChronoShindou07" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-blue-400 transition-colors">
+              {safeUrl(links.github) && (<a href={safeUrl(links.github)} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-blue-400 transition-colors">
                 <Github className="w-8 h-8" />
-              </a>
-              <a href="https://www.linkedin.com/in/golu-gehlot-a16b70216/" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-blue-400 transition-colors">
+              </a>)}
+              {safeUrl(links.linkedin) && (<a href={safeUrl(links.linkedin)} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-blue-400 transition-colors">
                 <Linkedin className="w-8 h-8" />
-              </a>
+              </a>)}
               {/* Discord Link - Verify this URL is active and does not expire */}
-              <a href="https://discord.gg/zADYUgB5" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-blue-400 transition-colors">
+              {safeUrl(links.discord) && (<a href={safeUrl(links.discord)} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-blue-400 transition-colors">
                 <Discord className="w-8 h-8" />
-              </a>
+              </a>)}
               {/* Webnovel Link - Verify this URL is correct */}
-              <a href="https://www.webnovel.com/profile/4320276697" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">
+              {safeUrl(links.webnovel) && (<a href={safeUrl(links.webnovel)} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">
                 <WebNovel className="w-8 h-8" />
-              </a>
+              </a>)}
               {/* Superprof Link - Verify this URL is correct */}
-              <a href="https://www.superprof.co.in/dashboard.html/my-listings/listing/10380797" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-blue-400 transition-colors">
+              {safeUrl(links.superprof) && (<a href={safeUrl(links.superprof)} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-blue-400 transition-colors">
                 <Superprof className="w-8 h-8" />
-              </a>
+              </a>)}
             </div>
           </AnimatedContent>
         </div>
@@ -665,16 +629,7 @@ const About = ({ db, currentAppId, userId }) => { // Added userId prop
               </ul>
             </AnimatedContent>
           </div>
-        ) : (
-          <div className="mt-16 pt-8 border-t border-gray-700 text-center text-gray-400">
-            <AnimatedContent delay={400}>
-              <h3 className="text-3xl font-bold text-gray-100 mb-6 font-inter text-center flex items-center justify-center">
-                <GraduationCap className="w-8 h-8 mr-2 text-blue-300" /> Qualifications
-              </h3>
-              No qualifications added yet. Add them in Firestore under `aboutContent/aboutData` with a `qualifications` array.
-            </AnimatedContent>
-          </div>
-        )}
+        ) : null}
 
         {/* Awards and Recognition Section */}
         {(aboutContent?.awards && aboutContent.awards.length > 0) ? (
@@ -690,16 +645,7 @@ const About = ({ db, currentAppId, userId }) => { // Added userId prop
               </ul>
             </AnimatedContent>
           </div>
-        ) : (
-          <div className="mt-8 pt-8 border-t border-gray-700 text-center text-gray-400">
-            <AnimatedContent delay={500}>
-              <h3 className="text-3xl font-bold text-gray-100 mb-6 font-inter text-center flex items-center justify-center">
-                <Award className="w-8 h-8 mr-2 text-yellow-300" /> Awards & Recognition
-              </h3>
-              No awards added yet. Add them in Firestore under `aboutContent/aboutData` with an `awards` array.
-            </AnimatedContent>
-          </div>
-        )}
+        ) : null}
 
         {/* Selected Publications Section (now pulling from aboutContent for consistency, but will be moved to dedicated page) */}
         {(aboutContent?.publications && aboutContent.publications.length > 0) ? (
@@ -711,22 +657,13 @@ const About = ({ db, currentAppId, userId }) => { // Added userId prop
               <ul className="list-disc list-inside text-lg text-gray-200 space-y-3 font-inter pl-4">
                 {aboutContent.publications.map((pub, index) => (
                   <li key={index}>
-                    <span className="font-semibold">"{pub.title},"</span> {pub.journal}, {pub.volume && `Vol. ${pub.volume}, `}{pub.number && `No. ${pub.number}, `}pp. {pub.pages}, ({pub.year}).
+                    <span className="font-semibold">"{pub.title},"</span> {formatCitation(pub)}
                   </li>
                 ))}
               </ul>
             </AnimatedContent>
           </div>
-        ) : (
-          <div className="mt-8 pt-8 border-t border-gray-700 text-center text-gray-400">
-            <AnimatedContent delay={600}>
-              <h3 className="text-3xl font-bold text-gray-100 mb-6 font-inter text-center flex items-center justify-center">
-                <BookOpen className="w-8 h-8 mr-2 text-purple-300" /> Selected Publications
-              </h3>
-              No publications added yet. Add them in Firestore under `aboutContent/aboutData` with a `publications` array (objects with `title`, `journal`, `volume`, `number`, `pages`, `year`).
-            </AnimatedContent>
-          </div>
-        )}
+        ) : null}
 
         {/* Conferences and Workshops Section */}
         {(aboutContent?.conferences && aboutContent.conferences.length > 0) ? (
@@ -742,16 +679,7 @@ const About = ({ db, currentAppId, userId }) => { // Added userId prop
               </ul>
             </AnimatedContent>
           </div>
-        ) : (
-          <div className="mt-8 pt-8 border-t border-gray-700 text-center text-gray-400">
-            <AnimatedContent delay={700}>
-              <h3 className="text-3xl font-bold text-gray-100 mb-6 font-inter text-center flex items-center justify-center">
-                <Calendar className="w-8 h-8 mr-2 text-green-300" /> Conferences & Workshops
-              </h3>
-              No conferences or workshops added yet. Add them in Firestore under `aboutContent/aboutData` with a `conferences` array.
-            </AnimatedContent>
-          </div>
-        )}
+        ) : null}
       </div>
     </section>
   );
@@ -823,76 +751,19 @@ const Skills = () => {
 };
 
 // Publications Section Component
-const Publications = ({ db, currentAppId, userId }) => { // Added userId prop
-  const [publications, setPublications] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-
-  useEffect(() => {
-    // Ensure db, currentAppId, and userId are available before attempting to fetch
-    if (!db || !currentAppId || !userId) {
-      console.log("Publications: Waiting for Firebase init or userId. db:", !!db, "appId:", !!currentAppId, "userId:", !!userId);
-      setLoading(false); // Set loading to false if dependencies are not ready
-      return;
+const Publications = () => {
+  // Newest first, then by title (same order the Firebase version used)
+  const publications = [...publicationList].sort((a, b) => {
+    if ((b.year || 0) !== (a.year || 0)) {
+      return (b.year || 0) - (a.year || 0);
     }
-
-    console.log("Publications: Attempting to fetch data for appId:", currentAppId, "userId:", userId);
-    const publicationsColRef = collection(db, `artifacts/${currentAppId}/public/data/publications`);
-    const q = query(publicationsColRef);
-
-    const unsubscribe = onSnapshot(q, (snapshot) => {
-      const publicationsData = snapshot.docs.map(doc => ({
-        id: doc.id,
-        ...doc.data()
-      }));
-      // Sort by year in descending order, then by title
-      publicationsData.sort((a, b) => {
-        if (b.year !== a.year) {
-          return b.year - a.year;
-        }
-        return a.title.localeCompare(b.title);
-      });
-      setPublications(publicationsData);
-      setLoading(false);
-    }, (err) => {
-      console.error("Error fetching publications:", err);
-      if (err.code === 'permission-denied') {
-        setError(
-          "Failed to load publications due to insufficient permissions. " +
-          "Please ensure your Firestore Security Rules are correctly set up to allow read access " +
-          `to 'artifacts/{appId}/public/data/publications' (replace {appId} with your actual app ID). ` +
-          "Refer to the Firebase console under 'Firestore Database' -> 'Rules' tab. " +
-          "Your current App ID is: " + currentAppId + ". Current User ID: " + userId
-        );
-      } else {
-        setError("Failed to load publications. Error: " + err.message);
-      }
-      setLoading(false);
-    });
-
-    return () => unsubscribe();
-  }, [db, currentAppId, userId]); // Depend on db, currentAppId, and userId
-
-  if (loading) {
-    return (
-      <section id="publications" className="py-20 px-6 bg-gray-900 min-h-screen pt-20 flex items-center justify-center">
-        <div className="text-gray-400 text-xl">Loading Publications...</div>
-      </section>
-    );
-  }
-
-  if (error) {
-    return (
-      <section id="publications" className="py-20 px-6 bg-gray-900 min-h-screen pt-20 flex items-center justify-center">
-        <div className="text-red-400 text-xl text-center">{error}</div>
-      </section>
-    );
-  }
+    return a.title.localeCompare(b.title);
+  });
 
   if (publications.length === 0) {
     return (
       <section id="publications" className="py-20 px-6 bg-gray-900 min-h-screen pt-20 flex items-center justify-center">
-        <div className="text-gray-400 text-xl text-center">No publications found. Please add them via Firebase console under `artifacts/{currentAppId}/public/data/publications`.</div>
+        <div className="text-gray-400 text-xl text-center">Publications will be listed here soon.</div>
       </section>
     );
   }
@@ -910,12 +781,16 @@ const Publications = ({ db, currentAppId, userId }) => { // Added userId prop
             <AnimatedContent key={index} delay={200 + index * 100}>
               <div className="bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-700 hover:shadow-xl transition-shadow duration-300">
                 <h3 className="text-xl font-semibold text-gray-100 mb-2 font-inter">
-                  <a href={pub.link} target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">
-                    {pub.title}
-                  </a>
+                  {safeUrl(pub.link) ? (
+                    <a href={safeUrl(pub.link)} target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">
+                      {pub.title}
+                    </a>
+                  ) : (
+                    <span className="text-blue-400">{pub.title}</span>
+                  )}
                 </h3>
                 <p className="text-gray-300 text-md mb-2 font-inter">
-                  <span className="font-medium">{pub.authors}</span>. {pub.journal}, {pub.volume && `Vol. ${pub.volume}, `}{pub.number && `No. ${pub.number}, `}pp. {pub.pages}, ({pub.year}).
+                  {pub.authors && <><span className="font-medium">{pub.authors}</span>. </>}{formatCitation(pub)}
                 </p>
                 {pub.abstract && (
                   <p className="text-gray-400 text-sm mt-3 font-inter">
@@ -924,7 +799,7 @@ const Publications = ({ db, currentAppId, userId }) => { // Added userId prop
                 )}
                 {pub.doi && (
                   <p className="text-gray-400 text-sm mt-2 font-inter">
-                    DOI: <a href={`https://doi.org/${pub.doi}`} target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">{pub.doi}</a>
+                    DOI: <a href={`https://doi.org/${encodeURI(pub.doi)}`} target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">{pub.doi}</a>
                   </p>
                 )}
                 {pub.keywords && pub.keywords.length > 0 && (
@@ -959,25 +834,19 @@ const Contact = () => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = async (e) => {
+  // The old form only pretended to send. This one opens the visitor's own
+  // email app with the message filled in, so it really reaches you, and the
+  // site still needs no server, database or keys.
+  const hasEmail = Boolean(email.user && email.domain);
+
+  const handleSubmit = (e) => {
     e.preventDefault();
-    setStatusMessage('Sending message...');
-
-    console.log('Form Data Submitted:', formData);
-
-    try {
-      // Simulate API call delay
-      await new Promise(resolve => setTimeout(resolve, 1500));
-
-      setStatusMessage('Message sent successfully! Thank you for reaching out.');
-      setFormData({ name: '', email: '', message: '' }); // Clear form
-      setTimeout(() => setStatusMessage(''), 3000); // Clear status message after 3 seconds
-
-    } catch (error) {
-      console.error('Error sending message:', error);
-      setStatusMessage('Failed to send message. Please try again later.');
-      setTimeout(() => setStatusMessage(''), 3000); // Clear status message after 3 seconds
-    }
+    if (!hasEmail) return;
+    const address = `${email.user}@${email.domain}`;
+    const subject = `Message from ${formData.name} via your website`;
+    const body = `${formData.message}\n\n${formData.name}\n${formData.email}`;
+    window.location.href = `mailto:${address}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setStatusMessage('Your email app should now open with your message ready. Press send there to deliver it.');
   };
 
 
@@ -994,6 +863,7 @@ const Contact = () => {
                 <p className="text-lg text-gray-200 text-center mb-8 font-inter">
                     Have a question, a collaboration idea, or want to discuss materials science? I'd love to hear from you!
                 </p>
+                {hasEmail ? (
                 <form onSubmit={handleSubmit} className="space-y-6">
                     <div>
                         <label htmlFor="name" className="block text-gray-100 font-semibold mb-2 font-inter">Name</label>
@@ -1046,6 +916,18 @@ const Contact = () => {
                         </p>
                     )}
                 </form>
+                ) : (
+                  <div className="text-center">
+                    <a
+                      href={safeUrl(links.linkedin)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center w-full bg-blue-600 text-white font-bold py-3 px-6 rounded-full shadow-lg hover:bg-blue-700 hover:text-white transition duration-300 transform hover:scale-105"
+                    >
+                      Message Me on LinkedIn
+                    </a>
+                  </div>
+                )}
             </div>
         </AnimatedContent>
       </div>
@@ -1062,24 +944,24 @@ const Footer = () => {
           &copy; {new Date().getFullYear()} Golu Gehlot. All rights reserved.
         </p>
         <div className="flex justify-center space-x-6">
-          <a href="https://github.com/ChronoShindou07" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">
+          {safeUrl(links.github) && (<a href={safeUrl(links.github)} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">
             <Github className="w-7 h-7" />
-          </a>
-          <a href="https://www.linkedin.com/in/golu-gehlot-a16b70216/" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">
+          </a>)}
+          {safeUrl(links.linkedin) && (<a href={safeUrl(links.linkedin)} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">
             <Linkedin className="w-7 h-7" />
-          </a>
+          </a>)}
           {/* Discord Link - Verify this URL is active and does not expire */}
-          <a href="https://discord.gg/zADYUgB5" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-blue-400 transition-colors">
+          {safeUrl(links.discord) && (<a href={safeUrl(links.discord)} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-blue-400 transition-colors">
             <Discord className="w-7 h-7" />
-          </a>
+          </a>)}
           {/* Webnovel Link - Verify this URL is correct */}
-          <a href="https://www.webnovel.com/profile/4320276697" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">
+          {safeUrl(links.webnovel) && (<a href={safeUrl(links.webnovel)} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">
             <WebNovel className="w-7 h-7" />
-          </a>
+          </a>)}
           {/* Superprof Link - Verify this URL is correct */}
-          <a href="https://www.superprof.co.in/dashboard.html/my-listings/listing/10380797" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-blue-400 transition-colors">
+          {safeUrl(links.superprof) && (<a href={safeUrl(links.superprof)} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-blue-400 transition-colors">
             <Superprof className="w-7 h-7" />
-          </a>
+          </a>)}
         </div>
       </div>
     </footer>
@@ -1090,154 +972,31 @@ const Footer = () => {
 // Main App Component
 const App = () => {
   const [currentPage, setCurrentPage] = useState('home');
-  const [db, setDb] = useState(null);
-  const [auth, setAuth] = useState(null);
-  const [userId, setUserId] = useState(null);
-  const [firebaseInitialized, setFirebaseInitialized] = useState(false);
-  const [appIdFromConfig, setAppIdFromConfig] = useState(null); // New state for appId from config
 
-  useEffect(() => {
-    const initializeFirebase = async () => {
-      try {
-        let firebaseConfig;
-
-        // Check if __firebase_config global variable is available (provided by Canvas environment)
-        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-          try {
-            firebaseConfig = JSON.parse(__firebase_config);
-            console.log("Using Firebase config from __firebase_config global variable.");
-          } catch (e) {
-            console.error("Error parsing __firebase_config:", e);
-            // Fallback to environment variables if parsing fails
-            firebaseConfig = {
-              apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
-              authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
-              projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
-              storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
-              messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
-              appId: import.meta.env.VITE_FIREBASE_APP_ID
-            };
-            console.warn("Falling back to environment variables for Firebase config. Please ensure .env is set up.");
-          }
-        } else {
-          // If __firebase_config is not available, use environment variables.
-          // IMPORTANT: You MUST set these in your local .env file and in your deployment environment.
-          firebaseConfig = {
-            apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
-            authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
-            projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
-            storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
-            messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
-            appId: import.meta.env.VITE_FIREBASE_APP_ID
-          };
-          console.warn("The __firebase_config global variable was not found. Using environment variables for Firebase config.");
-        }
-
-        // Validate if API key is present from environment variables or direct config
-        if (!firebaseConfig.apiKey || firebaseConfig.apiKey === "YOUR_ACTUAL_FIREBASE_API_KEY" || firebaseConfig.apiKey === "YOUR_API_KEY") {
-          console.error(
-            "CRITICAL ERROR: Firebase API Key is missing or still a placeholder. " +
-            "Please ensure you have created a '.env' file in your project root " +
-            "with VITE_FIREBASE_API_KEY set to your actual Firebase API key. " +
-            "Also, ensure '.env' is added to your '.gitignore' file."
-          );
-          setFirebaseInitialized(true); // Allow UI to render even if Firebase isn't fully configured
-          return;
-        }
-
-        setAppIdFromConfig(firebaseConfig.appId);
-
-        const app = initializeApp(firebaseConfig);
-        const firestoreDb = getFirestore(app);
-        const firebaseAuth = getAuth(app);
-
-        setDb(firestoreDb);
-        setAuth(firebaseAuth);
-
-        // This promise will resolve once onAuthStateChanged fires for the first first time
-        const authReadyPromise = new Promise(resolve => {
-          const unsubscribe = onAuthStateChanged(firebaseAuth, async (user) => {
-            setUserId(user?.uid || crypto.randomUUID());
-            console.log("Firebase Auth State Changed. Current User ID:", user?.uid || "Anonymous");
-            // Only resolve if we have a user (authenticated or anonymous)
-            if (user) {
-              unsubscribe(); // Unsubscribe after the first state change
-              resolve();
-            }
-          });
-        });
-
-        // Attempt sign-in first
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          try {
-            await signInWithCustomToken(firebaseAuth, __initial_auth_token);
-            console.log("Signed in with custom token.");
-          } catch (tokenError) {
-            console.error("Error signing in with custom token, attempting anonymous sign-in:", tokenError);
-            await signInAnonymously(firebaseAuth);
-            console.log("Signed in anonymously after custom token failure.");
-          }
-        } else {
-          await signInAnonymously(firebaseAuth);
-          console.log("Signed in anonymously.");
-        }
-
-        // Wait for the auth state to be confirmed before setting firebaseInitialized
-        await authReadyPromise;
-        setFirebaseInitialized(true);
-        console.log("Firebase initialization complete and authentication state confirmed.");
-
-      } catch (error) {
-        console.error("Failed to initialize Firebase or authenticate:", error);
-        setFirebaseInitialized(true);
-      }
-    };
-
-    initializeFirebase();
-  }, []); // Run only once on component mount
+  const renderPage = () => {
+    switch (currentPage) {
+      case 'home':
+        return <Hero setCurrentPage={setCurrentPage} />;
+      case 'about':
+        return <About />;
+      case 'skills':
+        return <Skills />;
+      case 'publications':
+        return <Publications />;
+      case 'contact':
+        return <Contact />;
+      default:
+        return <Hero setCurrentPage={setCurrentPage} />;
+    }
+  };
 
   return (
     <div className="font-sans antialiased text-gray-100 bg-gray-950 min-h-screen"> {/* Added min-h-screen here */}
-      <style>
-        {`
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
-        .font-inter { font-family: 'Inter', sans-serif; }
-        html, body, #root { /* Ensure html, body, and the root div take full height and width */
-            height: 100%;
-            width: 100%; /* Added this line */
-            margin: 0;
-            padding: 0;
-            overflow-x: hidden; /* Prevent horizontal scrolling */
-        }
-        `}
-      </style>
+      {/* The old inline <style> block (Google Fonts + full-height rules) now lives in index.css */}
       <Navbar setCurrentPage={setCurrentPage} />
 
       <main className="min-h-screen pt-24">
-        {firebaseInitialized ? (
-          <Suspense fallback={<div className="min-h-screen flex items-center justify-center text-gray-400">Loading content...</div>}>
-            {(() => {
-              switch (currentPage) {
-                case 'home':
-                  return <Hero setCurrentPage={setCurrentPage} />;
-                case 'about':
-                  // Pass appIdFromConfig and userId to About component
-                  return <About db={db} currentAppId={appIdFromConfig} userId={userId} />;
-                case 'skills':
-                  return <Skills />;
-                case 'publications':
-                  // Pass appIdFromConfig and userId to Publications component
-                  return <Publications db={db} currentAppId={appIdFromConfig} userId={userId} />;
-                case 'contact':
-                  return <Contact />;
-                default:
-                  return <Hero setCurrentPage={setCurrentPage} />;
-              }
-            })()}
-          </Suspense>
-        ) : (
-          <div className="min-h-screen flex items-center justify-center text-gray-400">Initializing Firebase...</div>
-        )}
+        {renderPage()}
       </main>
 
       <Footer />
