@@ -423,7 +423,7 @@ const Hero = ({ setCurrentPage }) => {
     return (
         <section id="hero" className="relative w-full min-h-screen bg-gray-950">
             {/* SECTION 1: Main Hero Content, with the photo slideshow as a full-screen background */}
-            <div className="relative z-10 min-h-screen flex flex-col justify-end lg:justify-center px-4 pt-[52vh] pb-10 lg:pt-0 lg:pb-0 lg:pl-16 overflow-hidden">
+            <div className="relative z-10 min-h-screen flex flex-col justify-end lg:justify-center px-4 pt-[52vh] pb-10 lg:pt-0 lg:pb-0 overflow-hidden">
                 {/* Image Carousel (full screen on laptops, top of the screen on phones); slides sideways every 4 s */}
                 <div className="absolute inset-x-0 top-0 h-[60vh] lg:h-full z-0">
                     <ImageCarousel
@@ -432,8 +432,8 @@ const Hero = ({ setCurrentPage }) => {
                         animate={animate}
                         onSlideEnd={handleSlideEnd}
                     />
-                    {/* Darker on the text side so the writing stays easy to read */}
-                    <div className="absolute inset-0 pointer-events-none bg-gradient-to-t lg:bg-gradient-to-r from-gray-950 via-gray-950/10 to-transparent lg:from-gray-950/90 lg:via-gray-950/40" />
+                    {/* On phones the photo fades into the dark background above the text box */}
+                    <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-gray-950 via-gray-950/10 to-transparent lg:bg-none" />
                 </div>
 
                 {/* Navigation Buttons (over the photo, clear of the text box on phones) */}
@@ -456,19 +456,19 @@ const Hero = ({ setCurrentPage }) => {
                     </button>
                 </div>
 
-                {/* Main Hero Content: on laptops it sits on the left, so the photo shows on the right */}
+                {/* Main Hero Content: large centred box over the photos (original design) */}
                 <AnimatedContent delay={0} className="w-full relative z-10">
-                    <div className="bg-gray-800 bg-opacity-80 p-6 md:p-10 rounded-xl max-w-xl mx-auto lg:mx-0 shadow-2xl backdrop-blur-sm text-white text-center border border-gray-700">
+                    <div className="bg-gray-800 bg-opacity-80 p-6 md:p-12 rounded-xl max-w-5xl mx-auto shadow-2xl backdrop-blur-sm text-white text-center border border-gray-700">
                         <AnimatedContent delay={100}>
                             <p className="text-lg text-blue-300 font-semibold mb-2 font-inter">Materials Sciences PhD student</p>
                         </AnimatedContent>
                         <AnimatedContent delay={200}>
-                            <h1 className="text-4xl md:text-6xl lg:text-5xl font-extrabold leading-tight mb-4 font-inter text-white">
+                            <h1 className="text-4xl md:text-6xl font-extrabold leading-tight mb-4 font-inter text-white">
                                 Innovating at the <span className="text-blue-200">Atomic Scale</span>
                             </h1>
                         </AnimatedContent>
                         <AnimatedContent delay={300}>
-                            <p className="text-lg md:text-2xl lg:text-xl mb-8 font-inter text-gray-200">
+                            <p className="text-lg md:text-2xl mb-8 font-inter text-gray-200">
                                 I am <span className="font-semibold text-white">Golu Gehlot</span>, passionate about developing and characterizing advanced materials for a sustainable future.
                             </p>
                         </AnimatedContent>
