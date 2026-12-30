@@ -98,6 +98,12 @@ const Users = (props) => (
   </svg>
 );
 
+const AtomIcon = (props) => (
+  <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="12" cy="12" r="1"/><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z"/><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z"/>
+  </svg>
+);
+
 const DownloadIcon = (props) => (
   <svg {...props} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/>
@@ -529,21 +535,7 @@ const Hero = ({ setCurrentPage }) => {
                                 Current Research
                             </h2>
                         </AnimatedContent>
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
-                            {research.map((item, i) => (
-                                <AnimatedContent key={item.title} delay={200 + i * 100}>
-                                    <div className="bg-gray-900 p-6 rounded-lg shadow-md h-full flex flex-col">
-                                        <h3 className="text-xl font-bold text-blue-300 mb-3 font-inter">{item.title}</h3>
-                                        <p className="text-gray-200 mb-4 font-inter flex-grow">{item.text}</p>
-                                        <div className="flex flex-wrap gap-2">
-                                            {item.tags.map((tag) => (
-                                                <span key={tag} className="text-xs font-semibold text-blue-200 bg-blue-900 bg-opacity-50 border border-blue-800 rounded-full px-3 py-1">{tag}</span>
-                                            ))}
-                                        </div>
-                                    </div>
-                                </AnimatedContent>
-                            ))}
-                        </div>
+                        <ResearchCards className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left" />
                     </div>
                 </AnimatedContent>
             </div>
@@ -642,6 +634,25 @@ const Hero = ({ setCurrentPage }) => {
 };
 
 
+// Current Research cards (text in content.js), shown on the home and About pages
+const ResearchCards = ({ className, cardClass = 'bg-gray-900' }) => (
+  <div className={className}>
+    {research.map((item, i) => (
+      <AnimatedContent key={item.title} delay={200 + i * 100}>
+        <div className={`${cardClass} p-6 rounded-lg shadow-md h-full flex flex-col`}>
+          <h3 className="text-xl font-bold text-blue-300 mb-3 font-inter">{item.title}</h3>
+          <p className="text-gray-200 mb-4 font-inter flex-grow">{item.text}</p>
+          <div className="flex flex-wrap gap-2">
+            {item.tags.map((tag) => (
+              <span key={tag} className="text-xs font-semibold text-blue-200 bg-blue-900 bg-opacity-50 border border-blue-800 rounded-full px-3 py-1">{tag}</span>
+            ))}
+          </div>
+        </div>
+      </AnimatedContent>
+    ))}
+  </div>
+);
+
 // About Section
 const About = () => {
   // Same shape as the old Firebase document, now read from content.js
@@ -713,6 +724,16 @@ const About = () => {
               </a>
             )}
           </AnimatedContent>
+        </div>
+
+        {/* Current Research Section */}
+        <div className="mt-16 pt-8 border-t border-gray-700">
+          <AnimatedContent delay={350}>
+            <h3 className="text-3xl font-bold text-gray-100 mb-6 font-inter text-center flex items-center justify-center">
+              <AtomIcon className="w-7 h-7 mr-2 text-blue-400" /> Current Research
+            </h3>
+          </AnimatedContent>
+          <ResearchCards className="grid grid-cols-1 gap-6 text-left" cardClass="bg-gray-800 border border-gray-700" />
         </div>
 
         {/* Lab Affiliation Section */}
