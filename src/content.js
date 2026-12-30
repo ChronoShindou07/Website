@@ -39,6 +39,16 @@ export const slideshowPhotos = [
   { file: 'iisc-main-building.jpg', focus: '50% 62%' },    // IISc main building at night: keeps the tower
 ];
 
+// Home page → Latest News. Add new items at the top; the home page shows the
+// four most recent. date: 'YYYY-MM'. page (optional): a tab to link to
+// ('about', 'skills', 'publications' or 'contact'), with linkText as the link.
+export const news = [
+  { date: '2026-12', text: 'Paper published in the Journal of Alloys and Compounds: “Effect of processing route on the strength and ductility of an Al–Mg–Mn–Sc–Zr alloy”.', page: 'publications', linkText: 'See the paper' },
+  { date: '2026-12', text: 'Volunteered in hall management at SICE 2026, the Structural Integrity Conference at IISc.' },
+  { date: '2026-11', text: 'Won the Outstanding Poster Presentation Award at IUMRS-ICA 2026 in Tainan, Taiwan.', page: 'about', linkText: 'Awards' },
+  { date: '2026-10', text: 'Presented a poster on multi-route rolling of an Al–Mg–Mn–Sc–Zr alloy at EMSI 2026 in Kolkata.' },
+];
+
 // Your CV (public copy in /public: no phone number, personal email, references
 // or unpublished results). Shown as "CV" in the menu and "Download CV" on the
 // About page. Leave empty ('') to hide both.

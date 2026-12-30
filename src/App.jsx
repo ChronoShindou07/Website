@@ -2,10 +2,22 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 
 // All lists (qualifications, awards, publications...) now live in content.js.
 // No database, no API keys: nothing for anyone to break into.
-import { email, links, research, cvFile, slideshowPhotos, aboutPhoto, labGroupPhoto, qualifications, experience, awards, conferences, activities, expertise, publications as publicationList } from './content.js';
+import { email, links, research, news, cvFile, slideshowPhotos, aboutPhoto, labGroupPhoto, qualifications, experience, awards, conferences, activities, expertise, publications as publicationList } from './content.js';
+import { PAGES, NOT_FOUND, OLD_HASH_LINKS } from './pages.js';
 
-// Works at any GitHub Pages address (e.g. /Website/), so images never break.
+// The site's folder on the web server (e.g. /Website/), from SITE_URL in pages.js
 const base = import.meta.env.BASE_URL;
+
+// The address of a page, e.g. /Website/about/
+const pageUrl = (page) => base + (PAGES[page] ? PAGES[page].path : '');
+
+// For links between the site's own pages: switch page without reloading, but
+// let Ctrl/Cmd-click, middle-click etc. open a new tab as usual.
+const followLink = (e, go) => {
+  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  go();
+};
 
 // If a photo fails to load, just hide it (no images from outside servers).
 const hideBrokenImage = (e) => {
@@ -28,6 +40,48 @@ const formatCitation = (pub) => {
 
 // Only allow normal https links from content.js.
 const safeUrl = (url) => (typeof url === 'string' && /^https:\/\//.test(url) ? url : undefined);
+
+// '2026-11' → 'Nov 2026'
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const formatMonth = (date) => {
+  const [year, month] = String(date).split('-');
+  return MONTHS[Number(month) - 1] ? `${MONTHS[Number(month) - 1]} ${year}` : year;
+};
+
+// A publication as a BibTeX entry, for the Cite button
+const toBibtex = (pub) => {
+  const authors = (pub.authors || '').split(',').map((name) => name.trim()).filter(Boolean);
+  const surname = (name) => name.split(/\s+/).pop();
+  const given = (name) => name.split(/\s+/).slice(0, -1).join(' ');
+  const tex = (text) => String(text).replace(/—/g, '---').replace(/–/g, '--').replace(/&/g, '\\&');
+  const key = `${surname(authors[0] || 'paper').toLowerCase().replace(/[^a-z]/g, '')}${pub.year || ''}${((pub.title || '').match(/[A-Za-z]+/) || [''])[0].toLowerCase()}`;
+  const fields = [
+    ['author', authors.map((name) => (given(name) ? `${surname(name)}, ${given(name)}` : name)).join(' and ')],
+    ['title', pub.title && `{${tex(pub.title)}}`],
+    ['journal', pub.journal && tex(pub.journal)],
+    ['volume', pub.volume],
+    ['number', pub.number],
+    ['pages', pub.pages ? String(pub.pages).replace(/\s*[–-]+\s*/, '--') : pub.article],
+    ['year', pub.year],
+    ['doi', pub.doi],
+    ['url', pub.doi ? `https://doi.org/${pub.doi}` : safeUrl(pub.link)],
+  ].filter(([, value]) => value);
+  return `@article{${key},\n${fields.map(([name, value]) => `  ${name} = {${value}}`).join(',\n')}\n}`;
+};
+
+// True when the visitor has asked their phone or computer to reduce motion
+const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
+const usePrefersReducedMotion = () => {
+  const [reduced, setReduced] = useState(() => Boolean(window.matchMedia && window.matchMedia(REDUCED_MOTION).matches));
+  useEffect(() => {
+    if (!window.matchMedia) return undefined;
+    const query = window.matchMedia(REDUCED_MOTION);
+    const update = () => setReduced(query.matches);
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
+  return reduced;
+};
 
 // Importing icons from lucide-react (simulated for Canvas environment)
 const Home = (props) => (
@@ -198,7 +252,7 @@ const AnimatedContent = ({ children, delay = 0, className = '' }) => {
 
   return (
     <div
-      className={`${className} transition-all duration-700 ease-out ${
+      className={`${className} transition-all duration-700 ease-out motion-reduce:transition-none motion-reduce:transform-none ${
         isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-20'
       }`}
     >
@@ -229,9 +283,9 @@ const Navbar = ({ setCurrentPage, currentPage }) => {
     <nav className="fixed w-full z-50 bg-gray-900 bg-opacity-95 shadow-lg px-6 md:px-12 rounded-b-xl">
       <div className="container mx-auto flex justify-between items-center h-[72px]">
         {/* "GG" name on the left */}
-        <button className="focus:outline-none" onClick={() => handleNavLinkClick('home')} aria-label="Home">
+        <a href={pageUrl('home')} className="focus:outline-none" onClick={(e) => followLink(e, () => handleNavLinkClick('home'))} aria-label="Home">
           <LogoMark className="w-11 h-11" />
-        </button>
+        </a>
 
         {/* Centered navigation links */}
         <div className="hidden md:flex flex-grow justify-center space-x-8">
@@ -277,15 +331,17 @@ const Navbar = ({ setCurrentPage, currentPage }) => {
   );
 };
 
+// A real link (so Google can follow it) that switches page without reloading
 const NavLink = ({ icon, text, pageId, isMobile, onClick, active }) => (
-  <button
+  <a
+    href={pageUrl(pageId)}
     aria-current={active ? 'page' : undefined}
     className={`flex items-center transition duration-300 font-semibold focus:outline-none ${active ? 'text-blue-400' : 'text-gray-200 hover:text-blue-400'} ${isMobile ? 'block w-full text-left py-2 px-4 rounded-lg hover:bg-gray-700' : `border-b-2 pb-1 ${active ? 'border-blue-400' : 'border-transparent'}`}`}
-    onClick={() => onClick(pageId)}
+    onClick={(e) => followLink(e, () => onClick(pageId))}
   >
     {icon}
     {text}
-  </button>
+  </a>
 );
 
 
@@ -356,6 +412,9 @@ const Hero = ({ setCurrentPage }) => {
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
     const [animate, setAnimate] = useState(true); // off only for the invisible jump back to the start
     const autoCycleTimerRef = useRef(null); // Ref to hold the auto-cycle interval ID
+    // Visitors who switched on "reduce motion": no automatic sliding, and the
+    // arrow buttons change photo instantly instead of sliding.
+    const reduceMotion = usePrefersReducedMotion();
 
     // The slideshow's photos are listed in content.js (slideshowPhotos)
     const heroImages = slideshowPhotos.map((photo) => {
@@ -364,18 +423,21 @@ const Hero = ({ setCurrentPage }) => {
     });
     const n = heroImages.length;
 
+    // Newest first (items with the same month keep their order in content.js)
+    const latestNews = [...news].sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 4);
+
     const startAutoCycle = useCallback(() => {
         // Clear any existing interval to prevent multiple timers
         if (autoCycleTimerRef.current) {
             clearInterval(autoCycleTimerRef.current);
         }
-        if (n < 2) return;
+        if (n < 2 || reduceMotion) return;
 
         autoCycleTimerRef.current = setInterval(() => {
             // Always move forward; the copy of the first photo comes after the last
             setCurrentImageIndex((prevIndex) => Math.min(prevIndex + 1, n));
         }, 4000); // Auto-cycle every 4 seconds
-    }, [n]); // Recreate if number of images changes
+    }, [n, reduceMotion]); // Recreate if the number of images or the motion setting changes
 
     // Once the slide onto the copy of the first photo has finished, jump to the
     // real first photo without animation. They look identical, so nobody sees it.
@@ -459,7 +521,7 @@ const Hero = ({ setCurrentPage }) => {
                     <ImageCarousel
                         images={heroImages}
                         currentIndex={currentImageIndex}
-                        animate={animate}
+                        animate={animate && !reduceMotion}
                         onSlideEnd={handleSlideEnd}
                     />
                     {/* On phones the photo fades into the dark background above the text box */}
@@ -522,7 +584,44 @@ const Hero = ({ setCurrentPage }) => {
                 </AnimatedContent>
             </div>
 
-            {/* SECTION 2: Brief Expertise & Research Highlights (on homepage) */}
+            {/* SECTION 2: Latest News (items in content.js; the four most recent are shown) */}
+            {latestNews.length > 0 && (
+            <div className="relative z-10 flex items-center justify-center px-4 pt-12 md:pt-16 bg-gray-950">
+                <AnimatedContent delay={0} className="w-full">
+                    <div className="p-6 max-w-6xl mx-auto rounded-xl shadow-2xl bg-gray-800 bg-opacity-95 backdrop-blur-md border border-gray-700">
+                        <h2 className="text-4xl font-bold text-gray-100 mb-6 font-inter">
+                            Latest News
+                        </h2>
+                        <ul className="divide-y divide-gray-700 font-inter">
+                            {latestNews.map((item) => (
+                                <li key={`${item.date}-${item.text}`} className="py-4 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:gap-6">
+                                    <time dateTime={item.date} className="text-blue-300 font-semibold sm:w-24 shrink-0">
+                                        {formatMonth(item.date)}
+                                    </time>
+                                    <p className="text-gray-200 text-lg">
+                                        {item.text}
+                                        {PAGES[item.page] && (
+                                            <>
+                                                {' '}
+                                                <a
+                                                    href={pageUrl(item.page)}
+                                                    onClick={(e) => followLink(e, () => setCurrentPage(item.page))}
+                                                    className="text-blue-400 hover:text-blue-300 font-semibold whitespace-nowrap"
+                                                >
+                                                    {item.linkText || 'Read more'} &rarr;
+                                                </a>
+                                            </>
+                                        )}
+                                    </p>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                </AnimatedContent>
+            </div>
+            )}
+
+            {/* SECTION 3: Brief Expertise & Research Highlights (on homepage) */}
             <div className="relative z-10 flex items-center justify-center px-4 py-12 md:py-16 bg-gray-950">
                 <AnimatedContent delay={0} className="w-full">
                     <div className="p-6 max-w-6xl mx-auto rounded-xl shadow-2xl bg-gray-800 bg-opacity-95 backdrop-blur-md border border-gray-700">
@@ -568,7 +667,7 @@ const Hero = ({ setCurrentPage }) => {
                 </AnimatedContent>
             </div>
 
-            {/* SECTION 3: Brief About Me (on homepage) */}
+            {/* SECTION 4: Brief About Me (on homepage) */}
             <div className="relative z-10 flex items-center justify-center px-4 py-12 md:py-16 bg-gray-950">
                 <AnimatedContent delay={0} className="w-full">
                     <div className="p-6 max-w-6xl mx-auto rounded-xl shadow-2xl bg-gray-800 bg-opacity-95 backdrop-blur-md border border-gray-700">
@@ -902,6 +1001,50 @@ const Skills = () => {
   );
 };
 
+// "Cite" button under a publication: shows its BibTeX entry, ready to copy
+const CiteBox = ({ pub }) => {
+  const [open, setOpen] = useState(false);
+  const [status, setStatus] = useState('');
+  const preRef = useRef(null);
+  const bibtex = toBibtex(pub);
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(bibtex);
+      setStatus('Copied');
+      setTimeout(() => setStatus(''), 2000);
+    } catch {
+      // Clipboard blocked: select the text so the visitor can copy it themselves
+      const range = document.createRange();
+      range.selectNodeContents(preRef.current);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      setStatus('Selected: press Ctrl+C (or ⌘C) to copy');
+    }
+  };
+
+  const buttonClass = 'inline-flex items-center px-4 py-1.5 rounded-full border border-gray-600 text-sm font-semibold text-gray-200 hover:border-blue-400 hover:text-blue-400 transition-colors duration-200 font-inter';
+
+  return (
+    <div className="mt-4">
+      <button type="button" className={buttonClass} aria-expanded={open} onClick={() => setOpen(!open)}>
+        <FileText className="w-4 h-4 mr-1.5" />
+        {open ? 'Hide citation' : 'Cite'}
+      </button>
+      {open && (
+        <div className="mt-3">
+          <pre ref={preRef} className="bg-gray-900 border border-gray-700 rounded-lg p-4 text-sm text-gray-200 whitespace-pre-wrap break-words">{bibtex}</pre>
+          <div className="mt-2 flex items-center gap-3">
+            <button type="button" className={buttonClass} onClick={copy}>Copy BibTeX</button>
+            <span className="text-sm text-gray-400 font-inter" role="status">{status}</span>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
 // Publications Section Component
 const Publications = () => {
   // Newest first, then by title (same order the Firebase version used)
@@ -963,6 +1106,7 @@ const Publications = () => {
                     ))}
                   </div>
                 )}
+                <CiteBox pub={pub} />
               </div>
             </AnimatedContent>
           ))}
@@ -1124,57 +1268,69 @@ const Footer = () => {
 };
 
 
+// Shown for an address that doesn't exist
+const NotFound = ({ setCurrentPage }) => (
+  <section className="py-20 px-6 bg-gray-900 min-h-screen flex items-center justify-center">
+    <div className="max-w-xl text-center font-inter">
+      <h1 className="text-4xl font-bold text-gray-100 mb-4">Page not found</h1>
+      <p className="text-lg text-gray-300 mb-8">There's no page at this address. It may have moved, or the link has a typo.</p>
+      <a
+        href={pageUrl('home')}
+        onClick={(e) => followLink(e, () => setCurrentPage('home'))}
+        className="inline-block px-8 py-3 bg-blue-600 text-white font-bold rounded-full shadow-lg hover:bg-blue-700 transition duration-300"
+      >
+        Go to the home page
+      </a>
+    </div>
+  </section>
+);
+
+
 // Main App Component
 
-// Each page has its own web address, so it can be linked to directly and the
-// browser's back button and refresh work: .../Website/#/publications etc.
-const PAGES = {
-  home: { hash: '', title: 'Golu Gehlot | Materials Engineering PhD, IISc Bengaluru' },
-  about: { hash: '#/about', title: 'About | Golu Gehlot' },
-  skills: { hash: '#/expertise', title: 'Expertise | Golu Gehlot' },
-  publications: { hash: '#/publications', title: 'Publications | Golu Gehlot' },
-  contact: { hash: '#/contact', title: 'Contact | Golu Gehlot' },
-};
-
-const pageFromHash = (hash) => {
-  const match = Object.keys(PAGES).find((page) => PAGES[page].hash && PAGES[page].hash === hash);
-  return match || 'home';
+// Each tab is a real page with its own address (…/Website/about/ and so on),
+// so it can be linked to and found by Google, and back, forward and refresh work.
+// Titles and descriptions are in src/pages.js.
+const pageFromAddress = () => {
+  const { pathname, hash } = window.location;
+  if (OLD_HASH_LINKS[hash]) return OLD_HASH_LINKS[hash];
+  if (`${pathname}/` === base) return 'home';
+  let rest = pathname.startsWith(base) ? pathname.slice(base.length) : pathname.replace(/^\//, '');
+  rest = rest.replace(/index\.html$/, '').replace(/\/+$/, '');
+  if (rest === '') return 'home';
+  return Object.keys(PAGES).find((page) => PAGES[page].path.replace(/\/$/, '') === rest) || 'notFound';
 };
 
 const App = () => {
-  const [currentPage, setPage] = useState(() => pageFromHash(window.location.hash));
+  const [currentPage, setPage] = useState(pageFromAddress);
 
-  // Back / forward buttons, or a link with a page address
   useEffect(() => {
-    const syncWithAddress = () => setPage(pageFromHash(window.location.hash));
-    window.addEventListener('hashchange', syncWithAddress);
+    // An old link (…/#/about) is moved to the page's new address
+    if (OLD_HASH_LINKS[window.location.hash]) {
+      window.history.replaceState(null, '', pageUrl(OLD_HASH_LINKS[window.location.hash]));
+    }
+    // Back / forward buttons
+    const syncWithAddress = () => setPage(pageFromAddress());
     window.addEventListener('popstate', syncWithAddress);
-    return () => {
-      window.removeEventListener('hashchange', syncWithAddress);
-      window.removeEventListener('popstate', syncWithAddress);
-    };
+    return () => window.removeEventListener('popstate', syncWithAddress);
   }, []);
 
   // Every page opens at the top, with its own browser-tab title.
   // (On this site the #root box scrolls, not the window, so reset all of them.)
   useEffect(() => {
-    document.title = PAGES[currentPage].title;
+    document.title = (PAGES[currentPage] || NOT_FOUND).title;
     window.scrollTo(0, 0);
     for (const el of [document.documentElement, document.body, document.getElementById('root')]) {
       if (el) el.scrollTop = 0;
     }
   }, [currentPage]);
 
-  // Used by the menu and buttons: show the page and update the address bar
+  // Used by the menu, links and buttons: show the page and update the address bar
   const setCurrentPage = (page) => {
     const target = PAGES[page] ? page : 'home';
-    const { hash } = PAGES[target];
-    if (window.location.hash !== hash) {
-      if (hash) {
-        window.location.hash = hash;
-      } else {
-        window.history.pushState(null, '', window.location.pathname + window.location.search);
-      }
+    const url = pageUrl(target);
+    if (window.location.pathname !== url || window.location.hash) {
+      window.history.pushState(null, '', url);
     }
     setPage(target);
   };
@@ -1192,7 +1348,7 @@ const App = () => {
       case 'contact':
         return <Contact />;
       default:
-        return <Hero setCurrentPage={setCurrentPage} />;
+        return <NotFound setCurrentPage={setCurrentPage} />;
     }
   };
 

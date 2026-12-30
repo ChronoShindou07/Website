@@ -5,16 +5,34 @@ without Firebase and without anything loaded from outside servers.
 
 ## Change the content
 
-- **Qualifications, awards, conferences, publications, email:** all in
-  **`src/content.js`**. (These used to come from Firebase.)
-- **Text on the Home, About, Expertise and Contact pages:** in
-  **`src/App.jsx`**, the same places as before.
-- **Photos:** `public/images/`. The slideshow uses `profile2.jpg` and
-  `profile3.jpg`; the About photo is `profile1.jpg`. Remove location data from
-  new photos before adding them (Windows: right-click → Properties → Details →
+- **News, research, education, awards, conferences, publications, links,
+  email, which photos to use:** all in **`src/content.js`**. Add a news item
+  at the top of `news` whenever something happens; the home page shows the
+  four most recent.
+- **Page titles and the descriptions Google shows:** in **`src/pages.js`**.
+- **Other text on the pages:** in **`src/App.jsx`**.
+- **Photos:** `public/images/`. Remove location data from new photos before
+  adding them (Windows: right-click → Properties → Details →
   *Remove Properties and Personal Information*).
 
 Commit your change and GitHub rebuilds the site within a couple of minutes.
+
+## Page addresses and Google
+
+Each tab is a real page: `…/Website/about/`, `…/Website/expertise/`,
+`…/Website/publications/`, `…/Website/contact/`. Old links like
+`…/Website/#/about` still work and move to the new address. The build also
+makes:
+
+- a **sitemap** (`…/Website/sitemap.xml`) to submit in Google Search Console;
+- a **404 page** for addresses that don't exist;
+- **schema.org data** (who you are, your affiliation, Scholar/ORCID/LinkedIn
+  links, your publications) that search engines read. It is plain data, not
+  a script.
+
+If the site ever moves to your own domain, change `SITE_URL` in
+`src/pages.js`; every address, preview card and the sitemap follow, and a
+`robots.txt` is added (it only works at the root of a domain).
 
 ## Publish on GitHub Pages
 
@@ -63,7 +81,7 @@ Needs Node.js 22 or newer.
 
 ```bash
 npm install
-npm run dev            # preview at http://localhost:5173
+npm run dev            # preview at http://localhost:5173/Website/
 npm run check-secrets  # scan the project for keys
 npm run build          # build the site into dist/
 ```
