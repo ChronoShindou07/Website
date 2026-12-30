@@ -27,13 +27,14 @@ export const links = {
   superprof: 'https://www.superprof.co.in/dashboard.html/my-listings/10380797',
 };
 
-// Home page slideshow, in order. Files live in public/images/.
-// Any shape works: photos are always shown whole, never cropped.
+// Home page slideshow (full-screen background), in order. Files live in public/images/.
+// "focus" says which part of the photo to keep in view when the screen crops it:
+// 'x% y%', where '0% 0%' is the top-left corner and '50% 50%' the centre.
 // Remove location data from new photos before adding them.
 export const slideshowPhotos = [
-  'iumrs-ica-2026-award.jpg',   // Outstanding Poster award, IUMRS-ICA 2026, Tainan
-  'taiwan-museum.jpg',          // museum in Taiwan (brown T-shirt)
-  'iisc-main-building.jpg',     // IISc main building at night
+  { file: 'iumrs-ica-2026-award.jpg', focus: '62% 45%' },  // IUMRS-ICA 2026 award: keeps you and the banner
+  { file: 'taiwan-museum.jpg', focus: '53% 38%' },         // museum in Taiwan (brown T-shirt)
+  { file: 'iisc-main-building.jpg', focus: '50% 62%' },    // IISc main building at night: keeps the tower
 ];
 
 // Photo beside your bio on the About page and in "A Little About Me" on the home page

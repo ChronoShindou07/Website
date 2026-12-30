@@ -288,25 +288,19 @@ const ImageCarousel = ({ images, currentIndex, animate = true, onSlideEnd }) => 
         {slides.map((image, index) => {
           const isLoopCopy = index >= images.length;
           return (
-            <div key={index} className="relative flex-shrink-0 w-full h-full" aria-hidden={isLoopCopy ? 'true' : undefined}>
-              {/* Soft blurred copy fills any empty space around the photo */}
-              <img
-                src={image}
-                alt=""
-                aria-hidden="true"
-                className="absolute inset-0 w-full h-full object-cover blur-xl scale-110 opacity-60"
-              />
-              {/* The whole photo, never cropped, whatever its shape or the screen size */}
-              <img
-                src={image}
-                alt={isLoopCopy ? '' : `Golu Gehlot, photo ${index + 1}`}
-                className="relative w-full h-full object-contain"
-                onError={(e) => {
-                  hideBrokenImage(e);
-                  setImageLoadError(true);
-                }}
-              />
-            </div>
+            <img
+              key={index}
+              src={image.src}
+              alt={isLoopCopy ? '' : `Golu Gehlot, photo ${index + 1}`}
+              aria-hidden={isLoopCopy ? 'true' : undefined}
+              className="flex-shrink-0 w-full h-full object-cover"
+              // Which part of the photo stays in view when the screen crops it (set in content.js)
+              style={{ objectPosition: image.focus }}
+              onError={(e) => {
+                hideBrokenImage(e);
+                setImageLoadError(true);
+              }}
+            />
           );
         })}
       </div>
@@ -334,7 +328,10 @@ const Hero = ({ setCurrentPage }) => {
     const autoCycleTimerRef = useRef(null); // Ref to hold the auto-cycle interval ID
 
     // The slideshow's photos are listed in content.js (slideshowPhotos)
-    const heroImages = slideshowPhotos.map((file) => `${base}images/${file}`);
+    const heroImages = slideshowPhotos.map((photo) => {
+        const p = typeof photo === 'string' ? { file: photo } : photo;
+        return { src: `${base}images/${p.file}`, focus: p.focus || '50% 50%' };
+    });
     const n = heroImages.length;
 
     const startAutoCycle = useCallback(() => {
@@ -425,69 +422,53 @@ const Hero = ({ setCurrentPage }) => {
 
     return (
         <section id="hero" className="relative w-full min-h-screen bg-gray-950">
-            {/* SECTION 1: Main Hero Content - This is where the background should be */}
-            <div className="relative z-10 min-h-screen flex items-center justify-center p-4 overflow-hidden">
-                {/* Full-screen background: a blurred copy of the current photo, so the
-                    hero still feels like a photo backdrop without cropping anyone out */}
-                <div className="absolute inset-0 z-0" aria-hidden="true">
-                    {heroImages.map((image, index) => (
-                        <img
-                            key={index}
-                            src={image}
-                            alt=""
-                            className={`absolute inset-0 w-full h-full object-cover blur-2xl scale-110 transition-opacity duration-1000 ${index === currentImageIndex % n ? 'opacity-60' : 'opacity-0'}`}
-                        />
-                    ))}
-                    <div className="absolute inset-0 bg-gray-950 bg-opacity-40" />
+            {/* SECTION 1: Main Hero Content, with the photo slideshow as a full-screen background */}
+            <div className="relative z-10 min-h-screen flex flex-col justify-end lg:justify-center px-4 pt-[52vh] pb-10 lg:pt-0 lg:pb-0 lg:pl-16 overflow-hidden">
+                {/* Image Carousel (full screen on laptops, top of the screen on phones); slides sideways every 4 s */}
+                <div className="absolute inset-x-0 top-0 h-[60vh] lg:h-full z-0">
+                    <ImageCarousel
+                        images={heroImages}
+                        currentIndex={currentImageIndex}
+                        animate={animate}
+                        onSlideEnd={handleSlideEnd}
+                    />
+                    {/* Darker on the text side so the writing stays easy to read */}
+                    <div className="absolute inset-0 pointer-events-none bg-gradient-to-t lg:bg-gradient-to-r from-gray-950 via-gray-950/10 to-transparent lg:from-gray-950/90 lg:via-gray-950/40" />
                 </div>
 
-                <div className="relative z-10 w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-5 gap-6 lg:gap-10 items-center">
-                    {/* Photo frame: the whole photo is always visible (beside the text on
-                        laptops, above it on phones) */}
-                    <AnimatedContent delay={0} className="lg:col-span-2 lg:order-2">
-                        <div className="relative w-full h-[50vh] lg:h-[75vh] rounded-xl overflow-hidden shadow-2xl border border-gray-700 bg-gray-900">
-                            <ImageCarousel
-                                images={heroImages}
-                                currentIndex={currentImageIndex}
-                                animate={animate}
-                                onSlideEnd={handleSlideEnd}
-                            />
+                {/* Navigation Buttons (over the photo, clear of the text box on phones) */}
+                <div className="absolute left-0 top-0 h-[52vh] lg:h-full flex items-center z-20 px-4">
+                    <button
+                        onClick={goToPreviousImage}
+                        className="bg-black bg-opacity-50 text-white p-3 rounded-full hover:bg-opacity-75 transition duration-300 focus:outline-none"
+                        aria-label="Previous image"
+                    >
+                        &larr;
+                    </button>
+                </div>
+                <div className="absolute right-0 top-0 h-[52vh] lg:h-full flex items-center z-20 px-4">
+                    <button
+                        onClick={goToNextImage}
+                        className="bg-black bg-opacity-50 text-white p-3 rounded-full hover:bg-opacity-75 transition duration-300 focus:outline-none"
+                        aria-label="Next image"
+                    >
+                        &rarr;
+                    </button>
+                </div>
 
-                            {/* Navigation Buttons for Image Carousel */}
-                            <div className="absolute inset-y-0 left-0 flex items-center z-20 px-3">
-                                <button
-                                    onClick={goToPreviousImage}
-                                    className="bg-black bg-opacity-50 text-white p-3 rounded-full hover:bg-opacity-75 transition duration-300 focus:outline-none"
-                                    aria-label="Previous image"
-                                >
-                                    &larr;
-                                </button>
-                            </div>
-                            <div className="absolute inset-y-0 right-0 flex items-center z-20 px-3">
-                                <button
-                                    onClick={goToNextImage}
-                                    className="bg-black bg-opacity-50 text-white p-3 rounded-full hover:bg-opacity-75 transition duration-300 focus:outline-none"
-                                    aria-label="Next image"
-                                >
-                                    &rarr;
-                                </button>
-                            </div>
-                        </div>
-                    </AnimatedContent>
-
-                {/* Main Hero Content */}
-                <AnimatedContent delay={0} className="w-full relative z-10 lg:col-span-3 lg:order-1">
-                    <div className="bg-gray-800 bg-opacity-80 p-8 md:p-12 rounded-xl shadow-2xl backdrop-blur-sm text-white text-center border border-gray-700">
+                {/* Main Hero Content: on laptops it sits on the left, so the photo shows on the right */}
+                <AnimatedContent delay={0} className="w-full relative z-10">
+                    <div className="bg-gray-800 bg-opacity-80 p-6 md:p-10 rounded-xl max-w-xl mx-auto lg:mx-0 shadow-2xl backdrop-blur-sm text-white text-center border border-gray-700">
                         <AnimatedContent delay={100}>
                             <p className="text-lg text-blue-300 font-semibold mb-2 font-inter">Materials Sciences PhD student</p>
                         </AnimatedContent>
                         <AnimatedContent delay={200}>
-                            <h1 className="text-5xl md:text-6xl font-extrabold leading-tight mb-4 font-inter text-white">
+                            <h1 className="text-4xl md:text-6xl lg:text-5xl font-extrabold leading-tight mb-4 font-inter text-white">
                                 Innovating at the <span className="text-blue-200">Atomic Scale</span>
                             </h1>
                         </AnimatedContent>
                         <AnimatedContent delay={300}>
-                            <p className="text-xl md:text-2xl mb-8 font-inter text-gray-200">
+                            <p className="text-lg md:text-2xl lg:text-xl mb-8 font-inter text-gray-200">
                                 I am <span className="font-semibold text-white">Golu Gehlot</span>, passionate about developing and characterizing advanced materials for a sustainable future.
                             </p>
                         </AnimatedContent>
@@ -509,7 +490,6 @@ const Hero = ({ setCurrentPage }) => {
                         </AnimatedContent>
                     </div>
                 </AnimatedContent>
-                </div>
             </div>
 
             {/* SECTION 2: Brief Expertise & Research Highlights (on homepage) */}
