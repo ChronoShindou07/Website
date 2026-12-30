@@ -59,20 +59,3 @@ html, body, #root { /* Ensure html, body, and the root div take full height and 
     mask-image: linear-gradient(to left, transparent 0%, rgb(0 0 0 / 0.04) 4%, rgb(0 0 0 / 0.13) 8%, rgb(0 0 0 / 0.27) 12%, rgb(0 0 0 / 0.44) 16%, rgb(0 0 0 / 0.62) 20%, rgb(0 0 0 / 0.78) 24%, rgb(0 0 0 / 0.9) 28%, rgb(0 0 0 / 0.97) 32%, #000 36%);
   }
 }
-
-/* Publications: each paper's panel is cut at two opposite corners, like a
-   crystal facet. --a cuts top-left and bottom-right, --b top-right and
-   bottom-left. The inner panel's cut is 1px smaller so the 2px gradient border
-   looks even along the cuts too. */
-.paper-frame { --cut: 26px; }
-.paper-cut-inner { --cut: 25px; }
-@media (min-width: 1024px) {
-  .paper-frame { --cut: 44px; }
-  .paper-cut-inner { --cut: 43px; }
-}
-.paper-cut--a {
-  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
-}
-.paper-cut--b {
-  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
-}
