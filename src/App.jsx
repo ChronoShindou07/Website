@@ -1131,7 +1131,7 @@ const Publications = () => {
 
   return (
     <section id="publications" className="py-20 px-6 bg-gray-900 min-h-screen pt-20">
-      <div className="container mx-auto max-w-4xl">
+      <div className="container mx-auto max-w-6xl">
         <AnimatedContent delay={100}>
           <h2 className="text-4xl font-bold text-center text-gray-100 mb-12 font-inter flex items-center justify-center">
             <FileText className="w-9 h-9 mr-3 text-cyan-300" /> My Publications
@@ -1141,6 +1141,24 @@ const Publications = () => {
           {publications.map((pub, index) => (
             <AnimatedContent key={index} delay={200 + index * 100}>
               <div className="bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-700 hover:shadow-xl transition-shadow duration-300">
+                {/* The paper's picture beside its details on laptops, above them on phones */}
+                <div className="lg:flex lg:items-start lg:gap-8">
+                {pub.graphicalAbstract && (
+                  <figure className="mb-5 lg:mb-0 lg:w-5/12 shrink-0">
+                    <a href={`${base}${pub.graphicalAbstract}`} target="_blank" rel="noopener" className="block group" aria-label="Open the graphical abstract full size">
+                      <img
+                        src={`${base}${pub.graphicalAbstract}`}
+                        alt={`Graphical abstract of “${pub.title}”`}
+                        width="1252"
+                        height="697"
+                        loading="lazy"
+                        className="w-full h-auto rounded-lg border border-gray-700 bg-white group-hover:border-blue-400 transition-colors duration-200"
+                      />
+                    </a>
+                    <figcaption className="mt-2 text-sm text-gray-400 font-inter">Graphical abstract · click to enlarge</figcaption>
+                  </figure>
+                )}
+                <div className="min-w-0 flex-1">
                 <h3 className="text-xl font-semibold text-gray-100 mb-2 font-inter">
                   {safeUrl(pub.link) ? (
                     <a href={safeUrl(pub.link)} target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">
@@ -1153,14 +1171,6 @@ const Publications = () => {
                 <p className="text-gray-300 text-md mb-2 font-inter">
                   {pub.authors && <><span className="font-medium">{pub.authors}</span>. </>}{formatCitation(pub)}
                 </p>
-                {pub.graphicalAbstract && (
-                  <img
-                    src={`${base}${pub.graphicalAbstract}`}
-                    alt={`Graphical abstract: ${pub.title}`}
-                    loading="lazy"
-                    className="mt-4 w-full rounded-lg border border-gray-700 bg-white"
-                  />
-                )}
                 {pub.summary && (
                   <div className="mt-4 border-l-4 border-blue-400 pl-4">
                     <p className="text-sm font-semibold text-blue-300 mb-1 font-inter">In brief</p>
@@ -1181,6 +1191,8 @@ const Publications = () => {
                     ))}
                   </div>
                 )}
+                </div>
+                </div>
                 <PaperButtons pub={pub} />
               </div>
             </AnimatedContent>
