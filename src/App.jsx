@@ -556,7 +556,7 @@ const Hero = ({ setCurrentPage }) => {
     return (
         <section id="hero" className="relative w-full min-h-screen bg-gray-950">
             {/* SECTION 1: Main Hero Content, with the photo slideshow as a full-screen background */}
-            <div className="relative z-10 min-h-screen flex flex-col justify-end lg:justify-center px-4 pt-[52vh] pb-10 lg:pt-0 lg:pb-0 overflow-hidden">
+            <div className="relative z-10 min-h-screen flex flex-col justify-end lg:justify-center px-4 pt-[calc(60vh+1rem)] pb-10 lg:pt-0 lg:pb-0 overflow-hidden">
                 {/* Image Carousel (full screen on laptops, top of the screen on phones); slides sideways every 4 s */}
                 <div className="absolute inset-x-0 top-0 h-[60vh] lg:h-full z-0">
                     <ImageCarousel
@@ -565,8 +565,18 @@ const Hero = ({ setCurrentPage }) => {
                         animate={animate && !reduceMotion}
                         onSlideEnd={handleSlideEnd}
                     />
-                    {/* On phones the photo fades into the dark background above the text box */}
-                    <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-gray-950 via-gray-950/10 to-transparent lg:bg-none" />
+                    {/* Wavy bottom edge of the photo frame: a see-through wave behind a solid
+                        one, in the page's background colour (follows light/dark mode) */}
+                    <svg
+                        className="absolute left-0 -bottom-px w-full h-14 sm:h-20 lg:h-32 pointer-events-none"
+                        viewBox="0 0 1440 120"
+                        preserveAspectRatio="none"
+                        aria-hidden="true"
+                        focusable="false"
+                    >
+                        <path className="fill-gray-950" fillOpacity="0.45" d="M0,46 C220,92 430,104 650,74 C870,44 1060,18 1260,34 C1350,41 1410,54 1440,62 L1440,120 L0,120 Z" />
+                        <path className="fill-gray-950" d="M0,84 C170,52 350,40 560,62 C770,84 950,110 1150,92 C1290,79 1380,66 1440,62 L1440,120 L0,120 Z" />
+                    </svg>
                 </div>
 
                 {/* Navigation Buttons (over the photo, clear of the text box on phones) */}
