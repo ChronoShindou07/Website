@@ -1087,47 +1087,15 @@ const PaperCard = ({ pub, pictureLeft }) => {
     <div className={`group relative rounded-2xl p-[2px] shadow-2xl ${pictureLeft ? 'bg-gradient-to-bl' : 'bg-gradient-to-br'} from-blue-400/60 via-gray-700 to-green-400/60 transition-all duration-500 hover:from-blue-400 hover:via-gray-600 hover:to-green-400 hover:shadow-[0_0_48px_-10px_rgb(var(--primary-400)/0.45)] motion-reduce:transition-none`}>
     <article className="relative overflow-hidden rounded-[14px] bg-gray-800 lg:grid lg:grid-cols-12">
       {/* The picture: always shown whole as a square (on top on phones). Its inner
-          edge is a faceted "grain boundary" in the panel's colour, so the picture
-          and the text merge. */}
+          edge fades smoothly into the panel (see .paper-picture in index.css). */}
       {pub.image && (
-        <div className={`relative overflow-hidden aspect-square lg:col-span-5 lg:self-stretch ${pictureLeft ? 'lg:order-first' : 'lg:order-last'}`}>
+        <div className={`paper-picture ${pictureLeft ? 'paper-picture--left lg:order-first' : 'paper-picture--right lg:order-last'} relative overflow-hidden aspect-square lg:col-span-5 lg:self-stretch`}>
           <img
             src={`${base}${pub.image}`}
             alt={pub.imageCaption || `Figure from “${pub.title}”`}
             loading="lazy"
             className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
           />
-          {/* Faceted "grain boundary" edge where the picture meets the details: a
-              see-through layer behind a solid one, in the panel's colour */}
-          <svg
-            className="lg:hidden absolute inset-x-0 -bottom-px w-full h-6 pointer-events-none drop-shadow-[0_0_4px_rgb(var(--primary-400)/0.6)]"
-            viewBox="0 0 1000 100"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            <path className="fill-gray-800" fillOpacity="0.45" d="M0,100 L0,24 L80,44 L150,12 L240,38 L320,16 L400,46 L470,10 L560,34 L640,8 L730,40 L800,18 L890,48 L1000,22 L1000,100 Z" />
-            <path className="fill-gray-800" d="M0,100 L0,56 L90,72 L170,46 L260,70 L330,52 L420,78 L500,48 L575,66 L660,42 L750,70 L820,54 L905,76 L1000,58 L1000,100 Z" />
-            <path className="stroke-blue-400" fill="none" strokeWidth="2" vectorEffect="non-scaling-stroke" d="M0,56 L90,72 L170,46 L260,70 L330,52 L420,78 L500,48 L575,66 L660,42 L750,70 L820,54 L905,76 L1000,58" />
-          </svg>
-          <svg
-            className={`hidden lg:block absolute inset-y-0 h-full w-[12%] pointer-events-none drop-shadow-[0_0_4px_rgb(var(--primary-400)/0.6)] ${pictureLeft ? '-right-px -scale-x-100' : '-left-px'}`}
-            viewBox="0 0 100 1000"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            <path className="fill-gray-800" fillOpacity="0.45" d="M0,0 L84,0 L64,110 L90,200 L58,300 L80,380 L54,470 L88,560 L66,650 L94,730 L62,830 L82,910 L70,1000 L0,1000 Z" />
-            <path className="fill-gray-800" d="M0,0 L56,0 L38,90 L64,170 L32,260 L50,330 L26,420 L58,500 L42,575 L70,660 L36,750 L54,820 L28,905 L48,1000 L0,1000 Z" />
-            <path className="stroke-blue-400" fill="none" strokeWidth="2" vectorEffect="non-scaling-stroke" d="M56,0 L38,90 L64,170 L32,260 L50,330 L26,420 L58,500 L42,575 L70,660 L36,750 L54,820 L28,905 L48,1000" />
-          </svg>
-          <a
-            href={`${base}${pub.image}`}
-            target="_blank"
-            rel="noopener"
-            title={pub.imageCaption || 'View figure'}
-            className={`absolute z-10 top-3 right-3 lg:top-auto lg:bottom-4 lg:right-4 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/60 text-white text-sm font-semibold backdrop-blur-sm hover:bg-black/80 transition-colors duration-200 font-inter`}
-          >
-            <Microscope className="w-4 h-4" /> View figure
-          </a>
         </div>
       )}
 
@@ -1176,6 +1144,12 @@ const PaperCard = ({ pub, pictureLeft }) => {
             <FileText className="w-4 h-4 mr-1.5" />
             {open === 'cite' ? 'Hide citation' : 'Cite'}
           </button>
+          {pub.image && (
+            <a href={`${base}${pub.image}`} target="_blank" rel="noopener" title={pub.imageCaption || 'View figure'} className={pillButton}>
+              <Microscope className="w-4 h-4 mr-1.5" />
+              View figure
+            </a>
+          )}
         </div>
       </div>
 

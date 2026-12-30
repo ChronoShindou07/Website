@@ -41,3 +41,21 @@ html, body, #root { /* Ensure html, body, and the root div take full height and 
     padding: 0;
     overflow-x: hidden; /* Prevent horizontal scrolling */
 }
+
+/* Publications: the paper's picture fades smoothly into the text beside it.
+   The fade follows an eased curve (many small steps) so there is no visible
+   band or seam. Phones: fade at the bottom, into the text below. */
+.paper-picture {
+  -webkit-mask-image: linear-gradient(to top, transparent 0%, rgb(0 0 0 / 0.1) 4%, rgb(0 0 0 / 0.35) 9%, rgb(0 0 0 / 0.65) 14%, rgb(0 0 0 / 0.88) 19%, #000 24%);
+  mask-image: linear-gradient(to top, transparent 0%, rgb(0 0 0 / 0.1) 4%, rgb(0 0 0 / 0.35) 9%, rgb(0 0 0 / 0.65) 14%, rgb(0 0 0 / 0.88) 19%, #000 24%);
+}
+@media (min-width: 1024px) {
+  .paper-picture--right {
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, rgb(0 0 0 / 0.04) 4%, rgb(0 0 0 / 0.13) 8%, rgb(0 0 0 / 0.27) 12%, rgb(0 0 0 / 0.44) 16%, rgb(0 0 0 / 0.62) 20%, rgb(0 0 0 / 0.78) 24%, rgb(0 0 0 / 0.9) 28%, rgb(0 0 0 / 0.97) 32%, #000 36%);
+    mask-image: linear-gradient(to right, transparent 0%, rgb(0 0 0 / 0.04) 4%, rgb(0 0 0 / 0.13) 8%, rgb(0 0 0 / 0.27) 12%, rgb(0 0 0 / 0.44) 16%, rgb(0 0 0 / 0.62) 20%, rgb(0 0 0 / 0.78) 24%, rgb(0 0 0 / 0.9) 28%, rgb(0 0 0 / 0.97) 32%, #000 36%);
+  }
+  .paper-picture--left {
+    -webkit-mask-image: linear-gradient(to left, transparent 0%, rgb(0 0 0 / 0.04) 4%, rgb(0 0 0 / 0.13) 8%, rgb(0 0 0 / 0.27) 12%, rgb(0 0 0 / 0.44) 16%, rgb(0 0 0 / 0.62) 20%, rgb(0 0 0 / 0.78) 24%, rgb(0 0 0 / 0.9) 28%, rgb(0 0 0 / 0.97) 32%, #000 36%);
+    mask-image: linear-gradient(to left, transparent 0%, rgb(0 0 0 / 0.04) 4%, rgb(0 0 0 / 0.13) 8%, rgb(0 0 0 / 0.27) 12%, rgb(0 0 0 / 0.44) 16%, rgb(0 0 0 / 0.62) 20%, rgb(0 0 0 / 0.78) 24%, rgb(0 0 0 / 0.9) 28%, rgb(0 0 0 / 0.97) 32%, #000 36%);
+  }
+}
