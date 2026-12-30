@@ -1054,12 +1054,14 @@ const Skills = () => {
   );
 };
 
-// "Cite" button under a publication: shows its BibTeX entry, ready to copy
-const CiteBox = ({ pub }) => {
-  const [open, setOpen] = useState(false);
+// "Abstract" and "Cite" buttons under a publication. Abstract shows the paper's
+// abstract; Cite shows its BibTeX entry, ready to copy. One opens at a time.
+const PaperButtons = ({ pub }) => {
+  const [open, setOpen] = useState(''); // '', 'abstract' or 'cite'
   const [status, setStatus] = useState('');
   const preRef = useRef(null);
   const bibtex = toBibtex(pub);
+  const toggle = (panel) => setOpen(open === panel ? '' : panel);
 
   const copy = async () => {
     try {
@@ -1081,11 +1083,22 @@ const CiteBox = ({ pub }) => {
 
   return (
     <div className="mt-4">
-      <button type="button" className={buttonClass} aria-expanded={open} onClick={() => setOpen(!open)}>
-        <FileText className="w-4 h-4 mr-1.5" />
-        {open ? 'Hide citation' : 'Cite'}
-      </button>
-      {open && (
+      <div className="flex flex-wrap gap-3">
+        {pub.abstract && (
+          <button type="button" className={buttonClass} aria-expanded={open === 'abstract'} onClick={() => toggle('abstract')}>
+            <BookOpen className="w-4 h-4 mr-1.5" />
+            {open === 'abstract' ? 'Hide abstract' : 'Abstract'}
+          </button>
+        )}
+        <button type="button" className={buttonClass} aria-expanded={open === 'cite'} onClick={() => toggle('cite')}>
+          <FileText className="w-4 h-4 mr-1.5" />
+          {open === 'cite' ? 'Hide citation' : 'Cite'}
+        </button>
+      </div>
+      {open === 'abstract' && (
+        <p className="mt-3 bg-gray-900 border border-gray-700 rounded-lg p-4 text-gray-300 leading-relaxed font-inter">{pub.abstract}</p>
+      )}
+      {open === 'cite' && (
         <div className="mt-3">
           <pre ref={preRef} className="bg-gray-900 border border-gray-700 rounded-lg p-4 text-sm text-gray-200 whitespace-pre-wrap break-words">{bibtex}</pre>
           <div className="mt-2 flex items-center gap-3">
@@ -1140,10 +1153,19 @@ const Publications = () => {
                 <p className="text-gray-300 text-md mb-2 font-inter">
                   {pub.authors && <><span className="font-medium">{pub.authors}</span>. </>}{formatCitation(pub)}
                 </p>
-                {pub.abstract && (
-                  <p className="text-gray-400 text-sm mt-3 font-inter">
-                    <span className="font-semibold">Abstract:</span> {pub.abstract}
-                  </p>
+                {pub.graphicalAbstract && (
+                  <img
+                    src={`${base}${pub.graphicalAbstract}`}
+                    alt={`Graphical abstract: ${pub.title}`}
+                    loading="lazy"
+                    className="mt-4 w-full rounded-lg border border-gray-700 bg-white"
+                  />
+                )}
+                {pub.summary && (
+                  <div className="mt-4 border-l-4 border-blue-400 pl-4">
+                    <p className="text-sm font-semibold text-blue-300 mb-1 font-inter">In brief</p>
+                    <p className="text-gray-200 leading-relaxed font-inter">{pub.summary}</p>
+                  </div>
                 )}
                 {pub.doi && (
                   <p className="text-gray-400 text-sm mt-2 font-inter">
@@ -1159,7 +1181,7 @@ const Publications = () => {
                     ))}
                   </div>
                 )}
-                <CiteBox pub={pub} />
+                <PaperButtons pub={pub} />
               </div>
             </AnimatedContent>
           ))}

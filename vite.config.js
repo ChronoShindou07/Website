@@ -69,6 +69,7 @@ const publicationData = () => ({
     ...(pub.year && { datePublished: String(pub.year) }),
     ...(pub.journal && { isPartOf: { '@type': 'Periodical', name: pub.journal } }),
     ...(pub.doi && { sameAs: `https://doi.org/${pub.doi}` }),
+    ...(pub.abstract && { abstract: pub.abstract }),
   })),
 });
 
