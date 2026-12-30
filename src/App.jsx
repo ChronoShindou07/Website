@@ -1143,19 +1143,19 @@ const Publications = () => {
               <div className="bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-700 hover:shadow-xl transition-shadow duration-300">
                 {/* The paper's picture beside its details on laptops, above them on phones */}
                 <div className="lg:flex lg:items-start lg:gap-8">
-                {pub.graphicalAbstract && (
-                  <figure className="mb-5 lg:mb-0 lg:w-5/12 shrink-0">
-                    <a href={`${base}${pub.graphicalAbstract}`} target="_blank" rel="noopener" className="block group" aria-label="Open the graphical abstract full size">
+                {pub.image && (
+                  <figure className="mb-5 lg:mb-0 lg:w-1/3 shrink-0">
+                    <a href={`${base}${pub.image}`} target="_blank" rel="noopener" className="block group" aria-label="Open the picture full size">
                       <img
-                        src={`${base}${pub.graphicalAbstract}`}
-                        alt={`Graphical abstract of “${pub.title}”`}
-                        width="1252"
-                        height="697"
+                        src={`${base}${pub.image}`}
+                        alt={pub.imageCaption || `Picture from “${pub.title}”`}
                         loading="lazy"
-                        className="w-full h-auto rounded-lg border border-gray-700 bg-white group-hover:border-blue-400 transition-colors duration-200"
+                        className="w-full h-auto rounded-lg border border-gray-700 group-hover:border-blue-400 transition-colors duration-200"
                       />
                     </a>
-                    <figcaption className="mt-2 text-sm text-gray-400 font-inter">Graphical abstract · click to enlarge</figcaption>
+                    {pub.imageCaption && (
+                      <figcaption className="mt-2 text-sm text-gray-400 font-inter">{pub.imageCaption}</figcaption>
+                    )}
                   </figure>
                 )}
                 <div className="min-w-0 flex-1">
