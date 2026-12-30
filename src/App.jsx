@@ -61,19 +61,15 @@ const Linkedin = (props) => (
   </svg>
 );
 
-// Custom Discord Icon
 const Discord = (props) => (
-  <svg {...props} viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-    <path d="M20.25 0H3.75C1.678 0 0 1.678 0 3.75V20.25C0 22.322 1.678 24 3.75 24H20.25C22.322 24 24 22.322 24 20.25V3.75C24 1.678 22.322 0 20.25 0ZM18.75 8.25C18.75 7.146 17.854 6.25 16.75 6.25C15.646 6.25 14.75 7.146 14.75 8.25C14.75 9.354 15.646 10.25 16.75 10.25C17.854 10.25 18.75 9.354 18.75 8.25ZM5.25 8.25C5.25 7.146 6.146 6.25 7.25 6.25C8.354 6.25 9.25 7.146 9.25 8.25C9.25 9.354 8.354 10.25 7.25 10.25C6.146 10.25 5.25 9.354 5.25 8.25ZM18.75 15C18.75 16.104 17.854 17 16.75 17C15.646 17 14.75 16.104 14.75 15C14.75 13.896 15.646 13 16.75 13C17.854 13 18.75 13.896 18.75 15ZM5.25 15C5.25 16.104 6.146 17 7.25 17C8.354 17 9.25 16.104 9.25 15C9.25 13.896 8.354 13 7.25 13C6.146 13 5.25 13.896 5.25 15Z"/>
+  <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M8 12h.01"/><path d="M12 12h.01"/><path d="M16 12h.01"/>
   </svg>
 );
 
-// Custom WebNovel Icon (stylized 'W' for Webnovel)
 const WebNovel = (props) => (
   <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M3 16L7 8L12 16L17 8L21 16"/>
-    <path d="M12 16V22"/>
-    <path d="M12 2L12 8"/>
+    <path d="M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z"/><path d="M16 8 2 22"/><path d="M17.5 15H9"/>
   </svg>
 );
 
@@ -121,11 +117,9 @@ const IdCardIcon = (props) => (
   </svg>
 );
 
-// Custom Superprof Icon (a simple 'S' in a square)
 const Superprof = (props) => (
-  <svg {...props} viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-    <rect x="2" y="2" width="20" height="20" rx="4" ry="4" fill="none" stroke="currentColor" strokeWidth="2"/>
-    <path d="M10 7h4c1.1 0 2 .9 2 2s-.9 2-2 2h-2v2h4v2h-4c-1.1 0-2-.9-2-2s.9-2 2-2h2V9H8V7z"/>
+  <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/>
   </svg>
 );
 
@@ -214,6 +208,14 @@ const AnimatedContent = ({ children, delay = 0, className = '' }) => {
 };
 
 
+// GG monogram in a hexagon (a crystal-grain shape), matching the browser-tab icon
+const LogoMark = ({ className = '' }) => (
+  <svg className={className} viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M32 3 57 17.5v29L32 61 7 46.5v-29Z" className="fill-gray-900 stroke-blue-400" strokeWidth="3.5" strokeLinejoin="round" />
+    <text x="32" y="40.5" textAnchor="middle" className="fill-blue-300" fontFamily="Inter, Arial, Helvetica, sans-serif" fontWeight="800" fontSize="21" letterSpacing="-0.5">GG</text>
+  </svg>
+);
+
 // Navbar Component
 const Navbar = ({ setCurrentPage, currentPage }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -228,9 +230,7 @@ const Navbar = ({ setCurrentPage, currentPage }) => {
       <div className="container mx-auto flex justify-between items-center h-[72px]">
         {/* "GG" name on the left */}
         <button className="focus:outline-none" onClick={() => handleNavLinkClick('home')} aria-label="Home">
-          <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-gray-900 ring-2 ring-blue-800 text-blue-300 text-lg font-bold font-inter tracking-tight">
-            GG
-          </span>
+          <LogoMark className="w-11 h-11" />
         </button>
 
         {/* Centered navigation links */}

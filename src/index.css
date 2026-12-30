@@ -3,7 +3,7 @@
    flash when a phone or trackpad "bounces" past the top or bottom. */
 :root {
   color-scheme: dark;
-  background-color: #030712; /* Tailwind gray-950, same as the site */
+  background-color: #020617; /* same as the site background (Ocean & Amber scheme) */
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
