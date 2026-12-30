@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 
 // All lists (qualifications, awards, publications...) now live in content.js.
 // No database, no API keys: nothing for anyone to break into.
-import { email, links, slideshowPhotos, aboutPhoto, labGroupPhoto, qualifications, awards, conferences, publications as publicationList } from './content.js';
+import { email, links, research, slideshowPhotos, aboutPhoto, labGroupPhoto, qualifications, awards, conferences, publications as publicationList } from './content.js';
 
 // Works at any GitHub Pages address (e.g. /Website/), so images never break.
 const base = import.meta.env.BASE_URL;
@@ -95,6 +95,18 @@ const Flask = (props) => (
 const Users = (props) => (
   <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-users">
     <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+  </svg>
+);
+
+// Generic icons for Google Scholar (mortarboard) and ORCID (ID card)
+const ScholarIcon = (props) => (
+  <svg {...props} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3z"/><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/>
+  </svg>
+);
+const IdCardIcon = (props) => (
+  <svg {...props} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M5 16c.6-1.4 1.8-2 3-2s2.4.6 3 2"/><path d="M14 10h5"/><path d="M14 14h4"/>
   </svg>
 );
 
@@ -492,6 +504,34 @@ const Hero = ({ setCurrentPage }) => {
                 </AnimatedContent>
             </div>
 
+            {/* Current Research (text in content.js) */}
+            <div className="relative z-10 flex items-center justify-center p-4 py-16 bg-gray-950">
+                <AnimatedContent delay={0} className="w-full">
+                    <div className="p-6 max-w-6xl mx-auto rounded-xl shadow-2xl bg-gray-800 bg-opacity-95 backdrop-blur-md border border-gray-700">
+                        <AnimatedContent delay={100}>
+                            <h2 className="text-4xl font-bold text-gray-100 mb-8 font-inter">
+                                Current Research
+                            </h2>
+                        </AnimatedContent>
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+                            {research.map((item, i) => (
+                                <AnimatedContent key={item.title} delay={200 + i * 100}>
+                                    <div className="bg-gray-900 p-6 rounded-lg shadow-md h-full flex flex-col">
+                                        <h3 className="text-xl font-bold text-blue-300 mb-3 font-inter">{item.title}</h3>
+                                        <p className="text-gray-200 mb-4 font-inter flex-grow">{item.text}</p>
+                                        <div className="flex flex-wrap gap-2">
+                                            {item.tags.map((tag) => (
+                                                <span key={tag} className="text-xs font-semibold text-blue-200 bg-blue-900 bg-opacity-50 border border-blue-800 rounded-full px-3 py-1">{tag}</span>
+                                            ))}
+                                        </div>
+                                    </div>
+                                </AnimatedContent>
+                            ))}
+                        </div>
+                    </div>
+                </AnimatedContent>
+            </div>
+
             {/* SECTION 2: Brief Expertise & Research Highlights (on homepage) */}
             <div className="relative z-10 min-h-screen flex items-center justify-center p-4 bg-gray-950">
                 <AnimatedContent delay={0} className="w-full">
@@ -622,22 +662,28 @@ const About = () => {
              reading sci-fi and fantasy novels, computer gaming, football and contributing to open-source science projects.
             </p>
             <div className="pt-4 flex space-x-4">
-              {safeUrl(links.github) && (<a href={safeUrl(links.github)} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-blue-400 transition-colors">
+              {safeUrl(links.github) && (<a href={safeUrl(links.github)} aria-label="GitHub" title="GitHub" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-blue-400 transition-colors">
                 <Github className="w-8 h-8" />
               </a>)}
-              {safeUrl(links.linkedin) && (<a href={safeUrl(links.linkedin)} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-blue-400 transition-colors">
+              {safeUrl(links.linkedin) && (<a href={safeUrl(links.linkedin)} aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-blue-400 transition-colors">
                 <Linkedin className="w-8 h-8" />
               </a>)}
+              {safeUrl(links.scholar) && (<a href={safeUrl(links.scholar)} aria-label="Google Scholar" title="Google Scholar" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-blue-400 transition-colors">
+                <ScholarIcon className="w-8 h-8" />
+              </a>)}
+              {safeUrl(links.orcid) && (<a href={safeUrl(links.orcid)} aria-label="ORCID" title="ORCID" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-blue-400 transition-colors">
+                <IdCardIcon className="w-8 h-8" />
+              </a>)}
               {/* Discord Link - Verify this URL is active and does not expire */}
-              {safeUrl(links.discord) && (<a href={safeUrl(links.discord)} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-blue-400 transition-colors">
+              {safeUrl(links.discord) && (<a href={safeUrl(links.discord)} aria-label="Discord" title="Discord" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-blue-400 transition-colors">
                 <Discord className="w-8 h-8" />
               </a>)}
               {/* Webnovel Link - Verify this URL is correct */}
-              {safeUrl(links.webnovel) && (<a href={safeUrl(links.webnovel)} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">
+              {safeUrl(links.webnovel) && (<a href={safeUrl(links.webnovel)} aria-label="WebNovel" title="WebNovel" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">
                 <WebNovel className="w-8 h-8" />
               </a>)}
               {/* Superprof Link - Verify this URL is correct */}
-              {safeUrl(links.superprof) && (<a href={safeUrl(links.superprof)} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-blue-400 transition-colors">
+              {safeUrl(links.superprof) && (<a href={safeUrl(links.superprof)} aria-label="Superprof" title="Superprof" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-blue-400 transition-colors">
                 <Superprof className="w-8 h-8" />
               </a>)}
             </div>
@@ -1007,22 +1053,28 @@ const Footer = () => {
           &copy; {new Date().getFullYear()} Golu Gehlot. All rights reserved.
         </p>
         <div className="flex justify-center space-x-6">
-          {safeUrl(links.github) && (<a href={safeUrl(links.github)} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">
+          {safeUrl(links.github) && (<a href={safeUrl(links.github)} aria-label="GitHub" title="GitHub" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">
             <Github className="w-7 h-7" />
           </a>)}
-          {safeUrl(links.linkedin) && (<a href={safeUrl(links.linkedin)} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">
+          {safeUrl(links.linkedin) && (<a href={safeUrl(links.linkedin)} aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">
             <Linkedin className="w-7 h-7" />
           </a>)}
+          {safeUrl(links.scholar) && (<a href={safeUrl(links.scholar)} aria-label="Google Scholar" title="Google Scholar" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">
+            <ScholarIcon className="w-7 h-7" />
+          </a>)}
+          {safeUrl(links.orcid) && (<a href={safeUrl(links.orcid)} aria-label="ORCID" title="ORCID" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">
+            <IdCardIcon className="w-7 h-7" />
+          </a>)}
           {/* Discord Link - Verify this URL is active and does not expire */}
-          {safeUrl(links.discord) && (<a href={safeUrl(links.discord)} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-blue-400 transition-colors">
+          {safeUrl(links.discord) && (<a href={safeUrl(links.discord)} aria-label="Discord" title="Discord" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-blue-400 transition-colors">
             <Discord className="w-7 h-7" />
           </a>)}
           {/* Webnovel Link - Verify this URL is correct */}
-          {safeUrl(links.webnovel) && (<a href={safeUrl(links.webnovel)} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">
+          {safeUrl(links.webnovel) && (<a href={safeUrl(links.webnovel)} aria-label="WebNovel" title="WebNovel" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">
             <WebNovel className="w-7 h-7" />
           </a>)}
           {/* Superprof Link - Verify this URL is correct */}
-          {safeUrl(links.superprof) && (<a href={safeUrl(links.superprof)} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-blue-400 transition-colors">
+          {safeUrl(links.superprof) && (<a href={safeUrl(links.superprof)} aria-label="Superprof" title="Superprof" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-blue-400 transition-colors">
             <Superprof className="w-7 h-7" />
           </a>)}
         </div>

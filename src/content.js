@@ -20,6 +20,8 @@ export const email = {
 export const links = {
   github: 'https://github.com/ChronoShindou07',
   linkedin: 'https://www.linkedin.com/in/golu-gehlot-a16b70216/',
+  scholar: 'https://scholar.google.com/citations?hl=en&user=CcaOwu0AAAAJ',
+  orcid: 'https://orcid.org/0009-0008-1050-0662',
   discord: 'https://discord.gg/zADYUgB5', // invite links can expire: check it still opens
   webnovel: 'https://www.webnovel.com/profile/4320276697',
   // This is your Superprof dashboard, which only you can open. Replace it with
@@ -43,9 +45,29 @@ export const aboutPhoto = 'taiwan-museum.jpg';
 // About page → Lab Affiliation photo ('' to hide it)
 export const labGroupPhoto = 'lab-group.jpg';
 
+// Home page → Current Research. Keep these general: the site is public, so
+// leave out results that are not published yet.
+export const research = [
+  {
+    title: 'Dislocation loops in fatigued AA5083',
+    text: 'AA5083 is an Al–Mg alloy used in ships and cryogenic tanks. I use transmission electron microscopy to study the dislocation structures, especially the dislocation loops, that form in it during strain-controlled low-cycle fatigue, and what they reveal about how the alloy deforms under repeated loading.',
+    tags: ['Low-cycle fatigue', 'TEM', 'Dislocation loops'],
+  },
+  {
+    title: 'Fatigue crack initiation and growth in AA5083',
+    text: 'Where do fatigue cracks start, and how do they grow? Using EBSD and fractography on specimens cycled at different strain amplitudes, I follow how short cracks form in the microstructure and how they propagate to failure.',
+    tags: ['Crack initiation', 'EBSD', 'Fractography'],
+  },
+  {
+    title: 'High-throughput creep of titanium, with FEM',
+    text: 'Titanium can creep slowly even at room temperature. I combine high-throughput creep testing of commercially pure titanium with finite element modelling (FEM) and electron microscopy to understand this behaviour.',
+    tags: ['Creep', 'Titanium', 'FEM'],
+  },
+];
+
 // About page → Qualifications
 export const qualifications = [
-  'PhD, Materials Science, Indian Institute of Science (IISc), Bangalore (2024 – present)',
+  'PhD, Materials Engineering, Indian Institute of Science (IISc), Bengaluru (2024 – present)',
   'B.Tech, Metallurgical and Materials Engineering, MANIT Bhopal (2020 – 2024)',
 ];
 
