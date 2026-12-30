@@ -50,7 +50,7 @@ export const aboutPhoto = 'taiwan-museum.jpg';
 // About page → Lab Affiliation photo ('' to hide it)
 export const labGroupPhoto = 'lab-group.jpg';
 
-// Home page → Current Research. Keep these general: the site is public, so
+// About page → Current Research. Keep these general: the site is public, so
 // leave out results that are not published yet.
 export const research = [
   {

@@ -526,20 +526,6 @@ const Hero = ({ setCurrentPage }) => {
                 </AnimatedContent>
             </div>
 
-            {/* Current Research (text in content.js) */}
-            <div className="relative z-10 flex items-center justify-center p-4 py-16 bg-gray-950">
-                <AnimatedContent delay={0} className="w-full">
-                    <div className="p-6 max-w-6xl mx-auto rounded-xl shadow-2xl bg-gray-800 bg-opacity-95 backdrop-blur-md border border-gray-700">
-                        <AnimatedContent delay={100}>
-                            <h2 className="text-4xl font-bold text-gray-100 mb-8 font-inter">
-                                Current Research
-                            </h2>
-                        </AnimatedContent>
-                        <ResearchCards className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left" />
-                    </div>
-                </AnimatedContent>
-            </div>
-
             {/* SECTION 2: Brief Expertise & Research Highlights (on homepage) */}
             <div className="relative z-10 min-h-screen flex items-center justify-center p-4 bg-gray-950">
                 <AnimatedContent delay={0} className="w-full">
@@ -634,7 +620,7 @@ const Hero = ({ setCurrentPage }) => {
 };
 
 
-// Current Research cards (text in content.js), shown on the home and About pages
+// Current Research cards (text in content.js), shown on the About page
 const ResearchCards = ({ className, cardClass = 'bg-gray-900' }) => (
   <div className={className}>
     {research.map((item, i) => (
