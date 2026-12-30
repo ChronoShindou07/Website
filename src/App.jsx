@@ -1054,6 +1054,19 @@ const Skills = () => {
   );
 };
 
+// A short line parallel to a cut-off corner of a paper's panel, just outside it
+// (drawn for the top-left corner; flipped or turned for the others)
+const FacetLine = ({ className = '' }) => (
+  <svg
+    className={`hidden sm:block absolute w-12 h-12 lg:w-16 lg:h-16 pointer-events-none opacity-70 group-hover:opacity-100 transition-opacity duration-500 ${className}`}
+    viewBox="0 0 64 64"
+    fill="none"
+    aria-hidden="true"
+  >
+    <path d="M6 44 L44 6" strokeWidth="2.5" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+  </svg>
+);
+
 const pillButton = 'inline-flex items-center px-4 py-1.5 rounded-full border border-gray-600 text-sm font-semibold text-gray-200 hover:border-blue-400 hover:text-blue-400 transition-colors duration-200 font-inter';
 
 // One paper on the Publications page: its picture on one side (pictureLeft
@@ -1083,9 +1096,14 @@ const PaperCard = ({ pub, pictureLeft }) => {
   };
 
   return (
-    // Frame: a thin sky-to-amber gradient border that brightens and glows on hover
-    <div className={`group relative rounded-2xl p-[2px] shadow-2xl ${pictureLeft ? 'bg-gradient-to-bl' : 'bg-gradient-to-br'} from-blue-400/60 via-gray-700 to-green-400/60 transition-all duration-500 hover:from-blue-400 hover:via-gray-600 hover:to-green-400 hover:shadow-[0_0_48px_-10px_rgb(var(--primary-400)/0.45)] motion-reduce:transition-none`}>
-    <article className="relative overflow-hidden rounded-[14px] bg-gray-800 lg:grid lg:grid-cols-12">
+    // Shape: a crystal-like panel with two opposite corners cut off (they swap for
+    // alternate papers; see .paper-cut in index.css), a sky-to-amber gradient border,
+    // facet lines beside the cut corners, and a glow around the outline on hover.
+    <div className="group relative drop-shadow-xl transition-[filter] duration-500 hover:drop-shadow-[0_0_26px_rgb(var(--primary-400)/0.4)] motion-reduce:transition-none">
+    <FacetLine className={`stroke-blue-400 -top-2.5 ${pictureLeft ? '-right-2.5 -scale-x-100' : '-left-2.5'}`} />
+    <FacetLine className={`stroke-green-400 -bottom-2.5 ${pictureLeft ? '-left-2.5 -scale-y-100' : '-right-2.5 rotate-180'}`} />
+    <div className={`paper-frame ${pictureLeft ? 'paper-cut--b bg-gradient-to-bl' : 'paper-cut--a bg-gradient-to-br'} p-[2px] from-blue-400/70 via-gray-700 to-green-400/70 group-hover:from-blue-400 group-hover:via-gray-600 group-hover:to-green-400`}>
+    <article className={`paper-cut-inner ${pictureLeft ? 'paper-cut--b' : 'paper-cut--a'} relative overflow-hidden bg-gray-800 lg:grid lg:grid-cols-12`}>
       {/* The picture: always shown whole as a square (on top on phones). Its inner
           edge fades smoothly into the panel (see .paper-picture in index.css). */}
       {pub.image && (
@@ -1171,6 +1189,7 @@ const PaperCard = ({ pub, pictureLeft }) => {
         </div>
       )}
     </article>
+    </div>
     </div>
   );
 };
