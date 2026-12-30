@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 
 // All lists (qualifications, awards, publications...) now live in content.js.
 // No database, no API keys: nothing for anyone to break into.
-import { email, links, research, slideshowPhotos, aboutPhoto, labGroupPhoto, qualifications, awards, conferences, publications as publicationList } from './content.js';
+import { email, links, research, cvFile, slideshowPhotos, aboutPhoto, labGroupPhoto, qualifications, awards, conferences, publications as publicationList } from './content.js';
 
 // Works at any GitHub Pages address (e.g. /Website/), so images never break.
 const base = import.meta.env.BASE_URL;
@@ -95,6 +95,12 @@ const Flask = (props) => (
 const Users = (props) => (
   <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-users">
     <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+  </svg>
+);
+
+const DownloadIcon = (props) => (
+  <svg {...props} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/>
   </svg>
 );
 
@@ -232,6 +238,11 @@ const Navbar = ({ setCurrentPage }) => {
           {/* Removed Research Tab */}
           <NavLink icon={<FileText className="w-5 h-5 mr-1" />} text="Publications" pageId="publications" onClick={handleNavLinkClick} />
           <NavLink icon={<Mail className="w-5 h-5 mr-1" />} text="Contact" pageId="contact" onClick={handleNavLinkClick} />
+          {cvFile && (
+            <a href={`${base}${cvFile}`} target="_blank" rel="noopener noreferrer" className="flex items-center text-gray-200 hover:text-blue-400 transition duration-300 font-semibold">
+              <DownloadIcon className="w-5 h-5 mr-1" />CV
+            </a>
+          )}
         </div>
 
         <div className="md:hidden">
@@ -254,6 +265,11 @@ const Navbar = ({ setCurrentPage }) => {
           {/* Removed Research Tab for mobile */}
           <NavLink icon={<FileText className="w-5 h-5 mr-1" />} text="Publications" pageId="publications" isMobile={true} onClick={handleNavLinkClick} />
           <NavLink icon={<Mail className="w-5 h-5 mr-1" />} text="Contact" pageId="contact" isMobile={true} onClick={handleNavLinkClick} />
+          {cvFile && (
+            <a href={`${base}${cvFile}`} target="_blank" rel="noopener noreferrer" onClick={() => setIsOpen(false)} className="flex items-center text-gray-200 hover:text-blue-400 transition duration-300 font-semibold w-full text-left py-2 px-4 rounded-lg hover:bg-gray-700">
+              <DownloadIcon className="w-5 h-5 mr-1" />CV
+            </a>
+          )}
         </div>
       )}
     </nav>
@@ -687,6 +703,15 @@ const About = () => {
                 <Superprof className="w-8 h-8" />
               </a>)}
             </div>
+            {cvFile && (
+              <a
+                href={`${base}${cvFile}`}
+                download
+                className="inline-flex items-center mt-2 px-6 py-3 bg-blue-600 text-white font-bold rounded-full shadow-lg hover:bg-blue-700 transition duration-300 transform hover:scale-105"
+              >
+                <DownloadIcon className="w-5 h-5 mr-2" /> Download CV
+              </a>
+            )}
           </AnimatedContent>
         </div>
 

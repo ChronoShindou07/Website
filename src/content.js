@@ -39,6 +39,11 @@ export const slideshowPhotos = [
   { file: 'iisc-main-building.jpg', focus: '50% 62%' },    // IISc main building at night: keeps the tower
 ];
 
+// Your CV (public copy in /public: no phone number, personal email, references
+// or unpublished results). Shown as "CV" in the menu and "Download CV" on the
+// About page. Leave empty ('') to hide both.
+export const cvFile = 'Golu_Gehlot_CV.pdf';
+
 // Photo beside your bio on the About page and in "A Little About Me" on the home page
 export const aboutPhoto = 'taiwan-museum.jpg';
 
