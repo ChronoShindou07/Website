@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 
 // All lists (qualifications, awards, publications...) now live in content.js.
 // No database, no API keys: nothing for anyone to break into.
@@ -38,11 +38,6 @@ const Home = (props) => (
 const User = (props) => (
   <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucude-user">
     <circle cx="12" cy="7" r="4"/><path d="M12 16v6"/><path d="M8 20l-1-1"/><path d="M16 20l1-1"/><path d="M6 14L4 12"/><path d="M18 14l2-2"/><path d="M3 3l-.5-.5"/><path d="M21 3l.5-.5"/>
-  </svg>
-);
-const Lightbulb = (props) => (
-  <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-lightbulb">
-    <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 3c0 1.3.5 2.6 1.5 3.5.8.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/><path d="M11 17L12 18"/><path d="M12 14L13 15"/><path d="M12 9V5"/><path d="M14 19.5L16 20"/><path d="M8 19.5L6 20"/>
   </svg>
 );
 const Briefcase = (props) => (
@@ -136,7 +131,7 @@ const Superprof = (props) => (
   </svg>
 );
 
-// New Icons for About section titles
+// Icons for About section titles
 const GraduationCap = (props) => (
   <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-graduation-cap">
     <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.01 2.983a1 1 0 0 0-.99 0L2.6 9.084a1 1 0 0 0-.019 1.838l8.89 4.444a1 1 0 0 0 1.01 0l8.89-4.444Z"/><path d="M12 19.5v-7.5"/><path d="M6 16.5l-3.5 2"/><path d="M18 16.5l3.5 2"/>
@@ -215,7 +210,7 @@ const AnimatedContent = ({ children, delay = 0, className = '' }) => {
   return (
     <div
       className={`${className} transition-all duration-700 ease-out ${
-        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-20' // Increased translate-y for more noticeable effect
+        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-20'
       }`}
     >
       {children}
@@ -231,23 +226,21 @@ const Navbar = ({ setCurrentPage }) => {
   const handleNavLinkClick = (pageId) => {
     setCurrentPage(pageId);
     setIsOpen(false);
-    window.scrollTo(0, 0);
   };
 
   return (
     <nav className="fixed w-full z-50 bg-gray-900 bg-opacity-95 shadow-lg py-4 px-6 md:px-12 rounded-b-xl">
       <div className="container mx-auto flex justify-between items-center">
-        {/* "GG" name on the left (no absolute positioning) */}
+        {/* "GG" name on the left */}
         <button className="focus:outline-none text-white text-2xl font-bold font-inter" onClick={() => handleNavLinkClick('home')}>
           GG
         </button>
 
         {/* Centered navigation links */}
-        <div className="hidden md:flex flex-grow justify-center space-x-8"> {/* flex-grow to take available space */}
+        <div className="hidden md:flex flex-grow justify-center space-x-8">
           <NavLink icon={<Home className="w-5 h-5 mr-1" />} text="Home" pageId="home" onClick={handleNavLinkClick} />
           <NavLink icon={<User className="w-5 h-5 mr-1" />} text="About" pageId="about" onClick={handleNavLinkClick} />
           <NavLink icon={<Flask className="w-5 h-5 mr-1" />} text="Expertise" pageId="skills" onClick={handleNavLinkClick} />
-          {/* Removed Research Tab */}
           <NavLink icon={<FileText className="w-5 h-5 mr-1" />} text="Publications" pageId="publications" onClick={handleNavLinkClick} />
           <NavLink icon={<Mail className="w-5 h-5 mr-1" />} text="Contact" pageId="contact" onClick={handleNavLinkClick} />
           {cvFile && (
@@ -274,7 +267,6 @@ const Navbar = ({ setCurrentPage }) => {
           <NavLink icon={<Home className="w-5 h-5 mr-1" />} text="Home" pageId="home" isMobile={true} onClick={handleNavLinkClick} />
           <NavLink icon={<User className="w-5 h-5 mr-1" />} text="About" pageId="about" isMobile={true} onClick={handleNavLinkClick} />
           <NavLink icon={<Flask className="w-5 h-5 mr-1" />} text="Expertise" pageId="skills" isMobile={true} onClick={handleNavLinkClick} />
-          {/* Removed Research Tab for mobile */}
           <NavLink icon={<FileText className="w-5 h-5 mr-1" />} text="Publications" pageId="publications" isMobile={true} onClick={handleNavLinkClick} />
           <NavLink icon={<Mail className="w-5 h-5 mr-1" />} text="Contact" pageId="contact" isMobile={true} onClick={handleNavLinkClick} />
           {cvFile && (
@@ -687,15 +679,12 @@ const About = () => {
               {safeUrl(links.orcid) && (<a href={safeUrl(links.orcid)} aria-label="ORCID" title="ORCID" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-blue-400 transition-colors">
                 <IdCardIcon className="w-8 h-8" />
               </a>)}
-              {/* Discord Link - Verify this URL is active and does not expire */}
               {safeUrl(links.discord) && (<a href={safeUrl(links.discord)} aria-label="Discord" title="Discord" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-blue-400 transition-colors">
                 <Discord className="w-8 h-8" />
               </a>)}
-              {/* Webnovel Link - Verify this URL is correct */}
               {safeUrl(links.webnovel) && (<a href={safeUrl(links.webnovel)} aria-label="WebNovel" title="WebNovel" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">
                 <WebNovel className="w-8 h-8" />
               </a>)}
-              {/* Superprof Link - Verify this URL is correct */}
               {safeUrl(links.superprof) && (<a href={safeUrl(links.superprof)} aria-label="Superprof" title="Superprof" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-blue-400 transition-colors">
                 <Superprof className="w-8 h-8" />
               </a>)}
@@ -733,7 +722,6 @@ const About = () => {
               You can learn more about our research and projects here:
             </p>
             <div className="flex justify-center mt-4">
-              {/* Lab Website Link - Verify this URL is correct */}
               <a
                 href="https://sites.google.com/view/ankurskchauhan"
                 target="_blank"
@@ -868,7 +856,7 @@ const Skills = () => {
     analysis: <AtomIcon className="w-6 h-6 text-gray-100" />, // same size as the other icons here
     software: <Laptop className="w-20 h-20 text-purple-400" />,
   };
-  const categories = expertise.map((group) => ({ ...group, icon: icons[group.icon] || icons.analysis, alt: `${group.name} icon` }));
+  const categories = expertise.map((group) => ({ ...group, icon: icons[group.icon] || icons.analysis }));
 
   return (
     <section id="skills" className="py-20 px-6 bg-gray-800 min-h-screen pt-20">
@@ -882,12 +870,12 @@ const Skills = () => {
           {categories.map((category, index) => (
             <AnimatedContent key={index} delay={200 + index * 100}>
               <div className="bg-gray-900 p-8 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 transform hover:scale-105 border border-gray-700">
-                <div className="flex flex-col items-center mb-6"> {/* New flex container for icon and title */}
+                <div className="flex flex-col items-center mb-6">
                   {/* Circular background for the icon */}
                   <div className="bg-gray-700 p-4 rounded-full mb-4 flex items-center justify-center">
-                    {category.icon} {/* Render the SVG icon directly */}
+                    {category.icon}
                   </div>
-                  <h3 className="text-2xl font-semibold text-gray-100 mt-4 font-inter">{category.name}</h3> {/* Removed mb-6, added mt-4 */}
+                  <h3 className="text-2xl font-semibold text-gray-100 mt-4 font-inter">{category.name}</h3>
                 </div>
                 <ul className="space-y-3 text-lg text-gray-200 font-inter">
                   {category.skills.map((skill, skillIndex) => (
@@ -1112,15 +1100,12 @@ const Footer = () => {
           {safeUrl(links.orcid) && (<a href={safeUrl(links.orcid)} aria-label="ORCID" title="ORCID" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">
             <IdCardIcon className="w-7 h-7" />
           </a>)}
-          {/* Discord Link - Verify this URL is active and does not expire */}
           {safeUrl(links.discord) && (<a href={safeUrl(links.discord)} aria-label="Discord" title="Discord" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-blue-400 transition-colors">
             <Discord className="w-7 h-7" />
           </a>)}
-          {/* Webnovel Link - Verify this URL is correct */}
           {safeUrl(links.webnovel) && (<a href={safeUrl(links.webnovel)} aria-label="WebNovel" title="WebNovel" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">
             <WebNovel className="w-7 h-7" />
           </a>)}
-          {/* Superprof Link - Verify this URL is correct */}
           {safeUrl(links.superprof) && (<a href={safeUrl(links.superprof)} aria-label="Superprof" title="Superprof" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-blue-400 transition-colors">
             <Superprof className="w-7 h-7" />
           </a>)}
@@ -1204,7 +1189,7 @@ const App = () => {
   };
 
   return (
-    <div className="font-sans antialiased text-gray-100 bg-gray-950 min-h-screen"> {/* Added min-h-screen here */}
+    <div className="font-sans antialiased text-gray-100 bg-gray-950 min-h-screen">
       {/* The old inline <style> block (Google Fonts + full-height rules) now lives in index.css */}
       <Navbar setCurrentPage={setCurrentPage} />
 
