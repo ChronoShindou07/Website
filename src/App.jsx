@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 
 // All lists (qualifications, awards, publications...) now live in content.js.
 // No database, no API keys: nothing for anyone to break into.
-import { email, links, research, cvFile, slideshowPhotos, aboutPhoto, labGroupPhoto, qualifications, awards, conferences, publications as publicationList } from './content.js';
+import { email, links, research, cvFile, slideshowPhotos, aboutPhoto, labGroupPhoto, qualifications, experience, awards, conferences, activities, expertise, publications as publicationList } from './content.js';
 
 // Works at any GitHub Pages address (e.g. /Website/), so images never break.
 const base = import.meta.env.BASE_URL;
@@ -95,6 +95,12 @@ const Flask = (props) => (
 const Users = (props) => (
   <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-users">
     <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+  </svg>
+);
+
+const StarIcon = (props) => (
+  <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
   </svg>
 );
 
@@ -494,7 +500,7 @@ const Hero = ({ setCurrentPage }) => {
                 <AnimatedContent delay={0} className="w-full relative z-10">
                     <div className="bg-gray-800 bg-opacity-80 p-6 md:p-12 rounded-xl max-w-5xl mx-auto shadow-2xl backdrop-blur-sm text-white text-center border border-gray-700">
                         <AnimatedContent delay={100}>
-                            <p className="text-lg text-blue-300 font-semibold mb-2 font-inter">Materials Science PhD student</p>
+                            <p className="text-lg text-blue-300 font-semibold mb-2 font-inter">Materials Engineering PhD student</p>
                         </AnimatedContent>
                         <AnimatedContent delay={200}>
                             <h1 className="text-4xl md:text-6xl font-extrabold leading-tight mb-4 font-inter text-white">
@@ -558,7 +564,7 @@ const Hero = ({ setCurrentPage }) => {
                                         <Flask className="w-6 h-6 mr-2" /> Key Expertise
                                     </h3>
                                     <p className="text-gray-200 mb-4 font-inter">
-                                        Proficient in <span className="font-semibold">characterization techniques</span> (SEM, TEM, FTIR, Raman Spectroscopy, XRD, EBSD, EDS, Mechanical testing (Tensile, Creep, and Fatigue), Optical microscopy, DSC) and <span className="font-semibold">computational modeling</span> (Python) to predict and analyze material behavior.
+                                        Skilled in <span className="font-semibold">mechanical testing</span> (tensile, low-cycle and corrosion fatigue, creep), <span className="font-semibold">electron microscopy</span> (SEM, EBSD, TEM, HAADF-STEM, FIB lift-out) and <span className="font-semibold">X-ray diffraction</span>, with <span className="font-semibold">Python and machine learning</span> for data analysis.
                                     </p>
                                     <button
                                         className="inline-flex items-center text-green-400 hover:text-green-300 transition-colors duration-200 font-semibold"
@@ -592,17 +598,14 @@ const Hero = ({ setCurrentPage }) => {
                             </AnimatedContent>
                             <AnimatedContent delay={300} className="md:w-1/2 text-lg text-gray-200 font-inter space-y-3">
                                 <p>
-                                    Hello! I'm Golu Gehlot, a dedicated Materials Science PhD student at IISc Bangalore.
-                                    I completed my B.Tech at MANIT Bhopal in 2024. My work focuses on understanding
-                                    the fundamental properties of materials and designing novel ones for advanced applications.
+                                    Hello! I'm Golu Gehlot, a Materials Engineering PhD student at IISc Bengaluru. I completed my B.Tech in Metallurgical and Materials Engineering at MANIT Bhopal in 2024. My research focuses on the fatigue and deformation behaviour of aluminium alloys for aerospace, marine and space structures.
                                 </p>
                                 <p>
-                                    My expertise lies in areas such as <span className="font-semibold text-indigo-300">deformation mechanisms, damage mechanisms, microstructural studies, mechanical testing (tensile, creep and fatigue) and high-temperature testing</span>.
+                                    My expertise lies in areas such as <span className="font-semibold text-indigo-300">low-cycle and corrosion fatigue, deformation mechanisms, fatigue crack initiation and propagation, electron microscopy (TEM, EBSD) and alloy processing</span>.
 
                                 </p>
                                 <p>
-                                    Beyond the lab, I enjoy exploring new hiking trails,
-                                    reading sci-fi and fantasy novels, computer gaming, football and contributing to open-source science projects.
+                                    Beyond the lab, I write serialised novels as a contract author on WebNovel, and I enjoy football, hiking, reading sci-fi and fantasy novels and computer gaming.
                                 </p>
                                 <button
                                     className="inline-flex items-center text-purple-400 hover:text-purple-300 transition-colors duration-200 font-semibold mt-4"
@@ -663,16 +666,13 @@ const About = () => {
           </AnimatedContent>
           <AnimatedContent delay={300} className="md:w-1/2 text-lg text-gray-200 space-y-4 font-inter">
             <p>
-             Hello! I'm Golu Gehlot, a dedicated Materials Science PhD student at IISc Bangalore.
-             I completed my B.Tech at MANIT Bhopal in 2024. My work focuses on understanding
-             the fundamental properties of materials and designing novel ones for advanced applications.
+             Hello! I'm Golu Gehlot, a Materials Engineering PhD student at IISc Bengaluru. I completed my B.Tech in Metallurgical and Materials Engineering at MANIT Bhopal in 2024. My research focuses on the fatigue and deformation behaviour of aluminium alloys for aerospace, marine and space structures.
             </p>
             <p>
-             My expertise lies in areas such as <span className="font-semibold text-indigo-300">deformation mechanisms, damage mechanisms, microstructural studies, mechanical testing (tensile, creep and fatigue) and high-temperature testing</span>.
+             My expertise lies in areas such as <span className="font-semibold text-indigo-300">low-cycle and corrosion fatigue, deformation mechanisms, fatigue crack initiation and propagation, electron microscopy (TEM, EBSD) and alloy processing</span>.
             </p>
             <p>
-             Beyond the lab, I enjoy exploring new hiking trails,
-             reading sci-fi and fantasy novels, computer gaming, football and contributing to open-source science projects.
+             Beyond the lab, I write serialised novels as a contract author on WebNovel, and I enjoy football, hiking, reading sci-fi and fantasy novels and computer gaming.
             </p>
             <div className="pt-4 flex space-x-4">
               {safeUrl(links.github) && (<a href={safeUrl(links.github)} aria-label="GitHub" title="GitHub" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-blue-400 transition-colors">
@@ -716,7 +716,7 @@ const About = () => {
         <div className="mt-16 pt-8 border-t border-gray-700">
           <AnimatedContent delay={350}>
             <h3 className="text-3xl font-bold text-gray-100 mb-6 font-inter text-center flex items-center justify-center">
-              <AtomIcon className="w-7 h-7 mr-2 text-blue-400" /> Current Research
+              <AtomIcon className="w-6 h-6 mr-2 text-gray-100" /> Current Research
             </h3>
           </AnimatedContent>
           <ResearchCards className="grid grid-cols-1 gap-6 text-left" cardClass="bg-gray-800 border border-gray-700" />
@@ -729,7 +729,7 @@ const About = () => {
               <Users className="w-7 h-7 mr-2 text-blue-400" /> Lab Affiliation
             </h3>
             <p className="text-lg text-gray-200 text-center font-inter">
-              I am currently a PhD researcher at the <span className="font-semibold text-blue-300">Extreme Environments Materials Lab</span> at IISc Bangalore.
+              I am currently a PhD researcher at the <span className="font-semibold text-blue-300">Extreme Environments Materials Lab</span> at IISc Bengaluru.
               You can learn more about our research and projects here:
             </p>
             <div className="flex justify-center mt-4">
@@ -746,7 +746,7 @@ const About = () => {
             {labGroupPhoto && (
               <img
                 src={`${base}images/${labGroupPhoto}`}
-                alt="Group photo of the Extreme Environments Materials Lab, IISc Bangalore"
+                alt="Group photo of the Extreme Environments Materials Lab, IISc Bengaluru"
                 className="mt-8 rounded-xl shadow-lg w-full h-auto border border-gray-700"
                 loading="lazy"
                 onError={hideBrokenImage}
@@ -761,7 +761,7 @@ const About = () => {
           <div className="mt-16 pt-8 border-t border-gray-700">
             <AnimatedContent delay={400}>
               <h3 className="text-3xl font-bold text-gray-100 mb-6 font-inter text-center flex items-center justify-center">
-                <GraduationCap className="w-8 h-8 mr-2 text-blue-300" /> Qualifications
+                <GraduationCap className="w-8 h-8 mr-2 text-blue-300" /> Education
               </h3>
               <ul className="list-disc list-inside text-lg text-gray-200 space-y-2 font-inter pl-4">
                 {aboutContent.qualifications.map((item, index) => (
@@ -771,6 +771,22 @@ const About = () => {
             </AnimatedContent>
           </div>
         ) : null}
+
+        {/* Earlier Research Experience Section */}
+        {experience.length > 0 && (
+          <div className="mt-8 pt-8 border-t border-gray-700">
+            <AnimatedContent delay={450}>
+              <h3 className="text-3xl font-bold text-gray-100 mb-6 font-inter text-center flex items-center justify-center">
+                <Briefcase className="w-8 h-8 mr-2 text-blue-300" /> Earlier Research Experience
+              </h3>
+              <ul className="list-disc list-inside text-lg text-gray-200 space-y-2 font-inter pl-4">
+                {experience.map((item, index) => (
+                  <li key={index}>{item}</li>
+                ))}
+              </ul>
+            </AnimatedContent>
+          </div>
+        )}
 
         {/* Awards and Recognition Section */}
         {(aboutContent?.awards && aboutContent.awards.length > 0) ? (
@@ -821,6 +837,22 @@ const About = () => {
             </AnimatedContent>
           </div>
         ) : null}
+
+        {/* Activities & Volunteering Section */}
+        {activities.length > 0 && (
+          <div className="mt-8 pt-8 border-t border-gray-700">
+            <AnimatedContent delay={700}>
+              <h3 className="text-3xl font-bold text-gray-100 mb-6 font-inter text-center flex items-center justify-center">
+                <StarIcon className="w-6 h-6 mr-2 text-gray-100" /> Activities & Volunteering
+              </h3>
+              <ul className="list-disc list-inside text-lg text-gray-200 space-y-2 font-inter pl-4">
+                {activities.map((item, index) => (
+                  <li key={index}>{item}</li>
+                ))}
+              </ul>
+            </AnimatedContent>
+          </div>
+        )}
       </div>
     </section>
   );
@@ -828,32 +860,15 @@ const About = () => {
 
 // Skills Section (Renamed to Expertise)
 const Skills = () => {
-  const categories = [
-    {
-      name: "Material Synthesis",
-      skills: ["Powder Metallurgy", "Casting", "Heat Treatment"],
-      icon: <Flask className="w-20 h-20 text-blue-400" />, // Reverted to Flask icon
-      alt: "Material Synthesis Icon"
-    },
-    {
-      name: "Characterization",
-      skills: ["SEM", "TEM", "FTIR", "Raman Spectroscopy", "XRD", "EBSD", "EDS", "Mechanical testing (Tensile, Creep, and Fatigue)", "Optical microscopy", "DSC"],
-      icon: <Microscope className="w-20 h-20 text-green-400" />, // Reverted to Microscope icon
-      alt: "Characterization Icon"
-    },
-    {
-      name: "Computational Materials",
-      skills: ["Python"],
-      icon: <Laptop className="w-20 h-20 text-purple-400" />, // Reverted to Laptop icon
-      alt: "Computational Materials Icon"
-    },
-    {
-      name: "Software & Tools",
-      skills: ["MATLAB", "OriginLab", "LaTeX", "ImageJ", "OIM analysis", "Git/GitHub", "Profex"],
-      icon: <Wrench className="w-20 h-20 text-yellow-400" />, // Reverted to Wrench icon
-      alt: "Software & Tools Icon"
-    }
-  ];
+  // Skill groups come from content.js (as on your CV)
+  const icons = {
+    testing: <Wrench className="w-20 h-20 text-yellow-400" />,
+    processing: <Flask className="w-20 h-20 text-blue-400" />,
+    microscopy: <Microscope className="w-20 h-20 text-green-400" />,
+    analysis: <AtomIcon className="w-6 h-6 text-gray-100" />, // same size as the other icons here
+    software: <Laptop className="w-20 h-20 text-purple-400" />,
+  };
+  const categories = expertise.map((group) => ({ ...group, icon: icons[group.icon] || icons.analysis, alt: `${group.name} icon` }));
 
   return (
     <section id="skills" className="py-20 px-6 bg-gray-800 min-h-screen pt-20">
@@ -863,7 +878,7 @@ const Skills = () => {
             My Expertise
           </h2>
         </AnimatedContent>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {categories.map((category, index) => (
             <AnimatedContent key={index} delay={200 + index * 100}>
               <div className="bg-gray-900 p-8 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 transform hover:scale-105 border border-gray-700">
@@ -1121,7 +1136,7 @@ const Footer = () => {
 // Each page has its own web address, so it can be linked to directly and the
 // browser's back button and refresh work: .../Website/#/publications etc.
 const PAGES = {
-  home: { hash: '', title: 'Golu Gehlot | Materials Science PhD, IISc Bangalore' },
+  home: { hash: '', title: 'Golu Gehlot | Materials Engineering PhD, IISc Bengaluru' },
   about: { hash: '#/about', title: 'About | Golu Gehlot' },
   skills: { hash: '#/expertise', title: 'Expertise | Golu Gehlot' },
   publications: { hash: '#/publications', title: 'Publications | Golu Gehlot' },

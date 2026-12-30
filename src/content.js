@@ -70,21 +70,47 @@ export const research = [
   },
 ];
 
-// About page → Qualifications
+// About page → Education (as on your CV)
 export const qualifications = [
-  'PhD, Materials Engineering, Indian Institute of Science (IISc), Bengaluru (2024 – present)',
-  'B.Tech, Metallurgical and Materials Engineering, MANIT Bhopal (2020 – 2024)',
+  'PhD in Materials Engineering, Indian Institute of Science (IISc), Bengaluru (Aug 2024 – present), CGPA 9.3/10',
+  'B.Tech in Metallurgical and Materials Engineering, Maulana Azad National Institute of Technology (MANIT), Bhopal (Jun 2020 – May 2024), CGPA 9.09/10',
+];
+
+// About page → Earlier Research Experience (as on your CV)
+export const experience = [
+  'B.Tech major project, MANIT Bhopal (Jul 2023 – May 2024): PZT piezoelectric ceramics made by the powder metallurgy route, characterised by XRD, FTIR, Raman spectroscopy and mapping, and SEM–EDS. Supervisor: Dr. C. Sasikumar.',
+  'Research intern, CSIR-AMPRI, Bhopal (May – Jul 2023): compression behaviour of closed- and open-cell metallic foams and honeycomb structures. Supervisor: Dr. D. P. Mondal.',
 ];
 
 // About page → Awards & Recognition
 export const awards = [
   'Outstanding Poster Presentation Award, IUMRS-ICA 2026, Tainan, Taiwan',
+  'Student of the Year, 2014',
 ];
 
 // About page → Conferences & Workshops
 export const conferences = [
-  'IUMRS-ICA 2026, Tainan, Taiwan: poster, "Tailoring Strength–Ductility Balance in a novel Al–Mg–Mn–Sc–Zr Alloy through Multi-Route Rolling"',
-  'EMSI 2026, Kolkata: poster, "Tailoring Strength–Ductility Balance in a novel Al–Mg–Mn–Sc–Zr Alloy through Multi-Route Rolling"',
+  'IUMRS-ICA 2026, Tainan, Taiwan (31 Oct – 4 Nov 2026): poster, "Tailoring Strength–Ductility Balance in a Novel Al–Mg–Mn–Sc–Zr Alloy through Multi-Route Rolling"',
+  'EMSI 2026, Kolkata, India (2–4 Oct 2026): poster, "Tailoring Strength–Ductility Balance in a Novel Al–Mg–Mn–Sc–Zr Alloy through Multi-Route Rolling"',
+];
+
+// About page → Activities & Volunteering (as on your CV)
+export const activities = [
+  'Contract novelist, WebNovel (Sep 2024 – present): writing two serialised novels',
+  'Hall management volunteer, SICE 2026 (Structural Integrity Conference), IISc, 7–10 Dec 2026',
+  'Hall management volunteer, EMSI 2025 (Electron Microscopy), IISc, 12–14 Jul 2025',
+  'Runner-up, 16th National Football Championship (CP 7-a-side), Dec 2016',
+  'Student volunteer (social services), Rotary Club, Dhar, Madhya Pradesh (Jun 2016 – Feb 2018)',
+];
+
+// Expertise page: skill groups as on your CV ("icon" picks the picture:
+// testing, processing, microscopy, analysis or software)
+export const expertise = [
+  { name: 'Mechanical Testing', icon: 'testing', skills: ['Tensile', 'Strain-controlled low-cycle fatigue (LCF)', 'In situ corrosion-fatigue LCF', 'Creep', 'Compression'] },
+  { name: 'Processing', icon: 'processing', skills: ['Casting and homogenisation', 'Rolling: cold, cross-, cryogenic and hot', 'Heat treatment (T6, ageing)', 'Powder metallurgy'] },
+  { name: 'Electron Microscopy', icon: 'microscopy', skills: ['SEM', 'EBSD', 'TEM (g·b and inside–outside contrast analysis)', 'HR-STEM', 'HAADF-STEM', 'EDS', 'FIB lift-out'] },
+  { name: 'Other Techniques', icon: 'analysis', skills: ['XRD (phase and texture)', 'FTIR', 'Raman spectroscopy and mapping', 'DSC'] },
+  { name: 'Software', icon: 'software', skills: ['Python (machine learning, SHAP)', 'OIM Analysis', 'ATEX', 'ImageJ', 'Origin', 'Minitab', "X'Pert HighScore", 'MS Office'] },
 ];
 
 // Publications page, and "Selected Publications" on the About page.
