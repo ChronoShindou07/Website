@@ -31,22 +31,22 @@ const safeUrl = (url) => (typeof url === 'string' && /^https:\/\//.test(url) ? u
 
 // Importing icons from lucide-react (simulated for Canvas environment)
 const Home = (props) => (
-  <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-home">
+  <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
   </svg>
 );
 const User = (props) => (
-  <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucude-user">
-    <circle cx="12" cy="7" r="4"/><path d="M12 16v6"/><path d="M8 20l-1-1"/><path d="M16 20l1-1"/><path d="M6 14L4 12"/><path d="M18 14l2-2"/><path d="M3 3l-.5-.5"/><path d="M21 3l.5-.5"/>
+  <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
   </svg>
 );
 const Briefcase = (props) => (
-  <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-briefcase">
+  <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/>
   </svg>
 );
 const Mail = (props) => (
-  <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-mail">
+  <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
   </svg>
 );
@@ -79,16 +79,14 @@ const WebNovel = (props) => (
 
 // Custom Science/Flask Icon (for materials engineer theme)
 const Flask = (props) => (
-  <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-flask">
-    <path d="M14.4 14.4 17 21l-7-3-2.6-6.6a2 2 0 0 0-1.8-1.3l-6.4-.7a2 2 0 0 0-1.6 3.4l6.4 6.4"/>
-    <path d="M17 21h-2l-2-2m2-2h2m-2 0 2-2m-2 0v-2m-2-2v-2"/>
-    <path d="M11 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H13a2 2 0 0 1-2-2z"/>
+  <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/>
   </svg>
 );
 
 // Custom Group/Users Icon for Lab Group
 const Users = (props) => (
-  <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-users">
+  <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
   </svg>
 );
@@ -133,56 +131,53 @@ const Superprof = (props) => (
 
 // Icons for About section titles
 const GraduationCap = (props) => (
-  <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-graduation-cap">
+  <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.01 2.983a1 1 0 0 0-.99 0L2.6 9.084a1 1 0 0 0-.019 1.838l8.89 4.444a1 1 0 0 0 1.01 0l8.89-4.444Z"/><path d="M12 19.5v-7.5"/><path d="M6 16.5l-3.5 2"/><path d="M18 16.5l3.5 2"/>
   </svg>
 );
 
 const Award = (props) => (
-  <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-award">
+  <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <circle cx="12" cy="8" r="7"/><path d="M8.21 13.89 7 22l5-3 5 3-1.21-8.11"/>
   </svg>
 );
 
 const BookOpen = (props) => (
-  <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-book-open">
+  <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
   </svg>
 );
 
 const Calendar = (props) => (
-  <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-calendar">
+  <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/>
   </svg>
 );
 
 // New icon for Publications section
 const FileText = (props) => (
-  <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-file-text">
+  <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>
   </svg>
 );
 
 // Original icons for Expertise section
 const Laptop = (props) => (
-  <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-laptop">
+  <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
     <path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.91 1.45H3.63a1 1 0 0 1-.91-1.45L4 16m16 0a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16Z"/>
   </svg>
 );
 
 const Wrench = (props) => (
-  <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-wrench">
-    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-2.53 2.53a1 1 0 0 0-1.4 0L6.3 14.7a1 1 0 0 0 0-1.4l1.6-1.6a6 6 0 0 1 7.94-7.94l-2.53-2.53z"/>
-    <path d="M12.6 12.6 9 16.2"/>
-    <path d="M18.2 18.2 14.6 14.6"/>
+  <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
   </svg>
 );
 
 // Custom Microscope Icon (simple design)
 const Microscope = (props) => (
-  <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-microscope">
-    <path d="M6 18h4"/><path d="M10 21v-3"/><path d="M10 3v5"/><path d="M14 3v5"/><path d="M18 18h-4"/><path d="M14 21v-3"/><path d="M18 9h-4"/><path d="M14 12h-4"/><path d="M10 15v-3"/><path d="M6 9h4"/><path d="M12 2v20"/>
-    <path d="M12 18a6 6 0 0 0 6-6V9a6 6 0 0 0-6-6Z"/>
+  <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/>
   </svg>
 );
 
@@ -220,7 +215,7 @@ const AnimatedContent = ({ children, delay = 0, className = '' }) => {
 
 
 // Navbar Component
-const Navbar = ({ setCurrentPage }) => {
+const Navbar = ({ setCurrentPage, currentPage }) => {
   const [isOpen, setIsOpen] = useState(false);
 
   const handleNavLinkClick = (pageId) => {
@@ -229,23 +224,25 @@ const Navbar = ({ setCurrentPage }) => {
   };
 
   return (
-    <nav className="fixed w-full z-50 bg-gray-900 bg-opacity-95 shadow-lg py-4 px-6 md:px-12 rounded-b-xl">
-      <div className="container mx-auto flex justify-between items-center">
+    <nav className="fixed w-full z-50 bg-gray-900 bg-opacity-95 shadow-lg px-6 md:px-12 rounded-b-xl">
+      <div className="container mx-auto flex justify-between items-center h-[72px]">
         {/* "GG" name on the left */}
-        <button className="focus:outline-none text-white text-2xl font-bold font-inter" onClick={() => handleNavLinkClick('home')}>
-          GG
+        <button className="focus:outline-none" onClick={() => handleNavLinkClick('home')} aria-label="Home">
+          <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-gray-900 ring-2 ring-blue-800 text-blue-300 text-lg font-bold font-inter tracking-tight">
+            GG
+          </span>
         </button>
 
         {/* Centered navigation links */}
         <div className="hidden md:flex flex-grow justify-center space-x-8">
-          <NavLink icon={<Home className="w-5 h-5 mr-1" />} text="Home" pageId="home" onClick={handleNavLinkClick} />
-          <NavLink icon={<User className="w-5 h-5 mr-1" />} text="About" pageId="about" onClick={handleNavLinkClick} />
-          <NavLink icon={<Flask className="w-5 h-5 mr-1" />} text="Expertise" pageId="skills" onClick={handleNavLinkClick} />
-          <NavLink icon={<FileText className="w-5 h-5 mr-1" />} text="Publications" pageId="publications" onClick={handleNavLinkClick} />
-          <NavLink icon={<Mail className="w-5 h-5 mr-1" />} text="Contact" pageId="contact" onClick={handleNavLinkClick} />
+          <NavLink icon={<Home className="w-5 h-5 mr-1.5" />} text="Home" pageId="home" active={currentPage === 'home'} onClick={handleNavLinkClick} />
+          <NavLink icon={<User className="w-5 h-5 mr-1.5" />} text="About" pageId="about" active={currentPage === 'about'} onClick={handleNavLinkClick} />
+          <NavLink icon={<Flask className="w-5 h-5 mr-1.5" />} text="Expertise" pageId="skills" active={currentPage === 'skills'} onClick={handleNavLinkClick} />
+          <NavLink icon={<FileText className="w-5 h-5 mr-1.5" />} text="Publications" pageId="publications" active={currentPage === 'publications'} onClick={handleNavLinkClick} />
+          <NavLink icon={<Mail className="w-5 h-5 mr-1.5" />} text="Contact" pageId="contact" active={currentPage === 'contact'} onClick={handleNavLinkClick} />
           {cvFile && (
-            <a href={`${base}${cvFile}`} target="_blank" rel="noopener noreferrer" className="flex items-center text-gray-200 hover:text-blue-400 transition duration-300 font-semibold">
-              <DownloadIcon className="w-5 h-5 mr-1" />CV
+            <a href={`${base}${cvFile}`} target="_blank" rel="noopener noreferrer" className="flex items-center text-gray-200 hover:text-blue-400 transition duration-300 font-semibold border-b-2 border-transparent pb-1">
+              <DownloadIcon className="w-5 h-5 mr-1.5" />CV
             </a>
           )}
         </div>
@@ -263,15 +260,15 @@ const Navbar = ({ setCurrentPage }) => {
         </div>
       </div>
       {isOpen && (
-        <div className="md:hidden mt-4 space-y-2 bg-gray-800">
-          <NavLink icon={<Home className="w-5 h-5 mr-1" />} text="Home" pageId="home" isMobile={true} onClick={handleNavLinkClick} />
-          <NavLink icon={<User className="w-5 h-5 mr-1" />} text="About" pageId="about" isMobile={true} onClick={handleNavLinkClick} />
-          <NavLink icon={<Flask className="w-5 h-5 mr-1" />} text="Expertise" pageId="skills" isMobile={true} onClick={handleNavLinkClick} />
-          <NavLink icon={<FileText className="w-5 h-5 mr-1" />} text="Publications" pageId="publications" isMobile={true} onClick={handleNavLinkClick} />
-          <NavLink icon={<Mail className="w-5 h-5 mr-1" />} text="Contact" pageId="contact" isMobile={true} onClick={handleNavLinkClick} />
+        <div className="md:hidden pb-4 space-y-2 bg-gray-800 rounded-lg">
+          <NavLink icon={<Home className="w-5 h-5 mr-1.5" />} text="Home" pageId="home" active={currentPage === 'home'} isMobile={true} onClick={handleNavLinkClick} />
+          <NavLink icon={<User className="w-5 h-5 mr-1.5" />} text="About" pageId="about" active={currentPage === 'about'} isMobile={true} onClick={handleNavLinkClick} />
+          <NavLink icon={<Flask className="w-5 h-5 mr-1.5" />} text="Expertise" pageId="skills" active={currentPage === 'skills'} isMobile={true} onClick={handleNavLinkClick} />
+          <NavLink icon={<FileText className="w-5 h-5 mr-1.5" />} text="Publications" pageId="publications" active={currentPage === 'publications'} isMobile={true} onClick={handleNavLinkClick} />
+          <NavLink icon={<Mail className="w-5 h-5 mr-1.5" />} text="Contact" pageId="contact" active={currentPage === 'contact'} isMobile={true} onClick={handleNavLinkClick} />
           {cvFile && (
             <a href={`${base}${cvFile}`} target="_blank" rel="noopener noreferrer" onClick={() => setIsOpen(false)} className="flex items-center text-gray-200 hover:text-blue-400 transition duration-300 font-semibold w-full text-left py-2 px-4 rounded-lg hover:bg-gray-700">
-              <DownloadIcon className="w-5 h-5 mr-1" />CV
+              <DownloadIcon className="w-5 h-5 mr-1.5" />CV
             </a>
           )}
         </div>
@@ -280,9 +277,10 @@ const Navbar = ({ setCurrentPage }) => {
   );
 };
 
-const NavLink = ({ icon, text, pageId, isMobile, onClick }) => (
+const NavLink = ({ icon, text, pageId, isMobile, onClick, active }) => (
   <button
-    className={`flex items-center text-gray-200 hover:text-blue-400 transition duration-300 font-semibold focus:outline-none ${isMobile ? 'block w-full text-left py-2 px-4 rounded-lg hover:bg-gray-700' : ''}`}
+    aria-current={active ? 'page' : undefined}
+    className={`flex items-center transition duration-300 font-semibold focus:outline-none ${active ? 'text-blue-400' : 'text-gray-200 hover:text-blue-400'} ${isMobile ? 'block w-full text-left py-2 px-4 rounded-lg hover:bg-gray-700' : `border-b-2 pb-1 ${active ? 'border-blue-400' : 'border-transparent'}`}`}
     onClick={() => onClick(pageId)}
   >
     {icon}
@@ -525,7 +523,7 @@ const Hero = ({ setCurrentPage }) => {
             </div>
 
             {/* SECTION 2: Brief Expertise & Research Highlights (on homepage) */}
-            <div className="relative z-10 min-h-screen flex items-center justify-center p-4 bg-gray-950">
+            <div className="relative z-10 flex items-center justify-center px-4 py-12 md:py-16 bg-gray-950">
                 <AnimatedContent delay={0} className="w-full">
                     <div className="p-6 max-w-6xl mx-auto rounded-xl shadow-2xl bg-gray-800 bg-opacity-95 backdrop-blur-md border border-gray-700">
                         <AnimatedContent delay={100}>
@@ -571,7 +569,7 @@ const Hero = ({ setCurrentPage }) => {
             </div>
 
             {/* SECTION 3: Brief About Me (on homepage) */}
-            <div className="relative z-10 min-h-screen flex items-center justify-center p-4 bg-gray-950">
+            <div className="relative z-10 flex items-center justify-center px-4 py-12 md:py-16 bg-gray-950">
                 <AnimatedContent delay={0} className="w-full">
                     <div className="p-6 max-w-6xl mx-auto rounded-xl shadow-2xl bg-gray-800 bg-opacity-95 backdrop-blur-md border border-gray-700">
                         <AnimatedContent delay={100}>
@@ -614,6 +612,24 @@ const Hero = ({ setCurrentPage }) => {
     );
 };
 
+
+// Education and research experience as a simple timeline (text in content.js)
+const Timeline = ({ items }) => (
+  <ol className="relative border-l-2 border-gray-700 ml-2 space-y-8 font-inter">
+    {items.map((item) => (
+      <li key={item.title} className="relative pl-6">
+        <span className="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-gray-900 border-2 border-blue-400" aria-hidden="true" />
+        <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+          <h4 className="text-lg font-semibold text-gray-100">{item.title}</h4>
+          <span className="text-sm text-gray-400 sm:whitespace-nowrap sm:pl-4">{item.dates}</span>
+        </div>
+        <p className="text-blue-300">{item.place}</p>
+        {item.detail && <p className="text-gray-300 mt-1">{item.detail}</p>}
+        {item.supervisor && <p className="text-sm text-gray-400 mt-1">Supervisor: {item.supervisor}</p>}
+      </li>
+    ))}
+  </ol>
+);
 
 // Current Research cards (text in content.js), shown on the About page
 const ResearchCards = ({ className, cardClass = 'bg-gray-900' }) => (
@@ -705,7 +721,7 @@ const About = () => {
         <div className="mt-16 pt-8 border-t border-gray-700">
           <AnimatedContent delay={350}>
             <h3 className="text-3xl font-bold text-gray-100 mb-6 font-inter text-center flex items-center justify-center">
-              <AtomIcon className="w-6 h-6 mr-2 text-gray-100" /> Current Research
+              <AtomIcon className="w-7 h-7 mr-3 text-blue-400" /> Current Research
             </h3>
           </AnimatedContent>
           <ResearchCards className="grid grid-cols-1 gap-6 text-left" cardClass="bg-gray-800 border border-gray-700" />
@@ -715,7 +731,7 @@ const About = () => {
         <div className="mt-16 pt-8 border-t border-gray-700">
           <AnimatedContent delay={350}>
             <h3 className="text-3xl font-bold text-gray-100 mb-6 font-inter text-center flex items-center justify-center">
-              <Users className="w-7 h-7 mr-2 text-blue-400" /> Lab Affiliation
+              <Users className="w-7 h-7 mr-3 text-blue-400" /> Lab Affiliation
             </h3>
             <p className="text-lg text-gray-200 text-center font-inter">
               I am currently a PhD researcher at the <span className="font-semibold text-blue-300">Extreme Environments Materials Lab</span> at IISc Bengaluru.
@@ -744,34 +760,26 @@ const About = () => {
         </div>
 
 
-        {/* Qualifications Section */}
-        {(aboutContent?.qualifications && aboutContent.qualifications.length > 0) ? (
+        {/* Education Section */}
+        {qualifications.length > 0 && (
           <div className="mt-16 pt-8 border-t border-gray-700">
             <AnimatedContent delay={400}>
-              <h3 className="text-3xl font-bold text-gray-100 mb-6 font-inter text-center flex items-center justify-center">
-                <GraduationCap className="w-8 h-8 mr-2 text-blue-300" /> Education
+              <h3 className="text-3xl font-bold text-gray-100 mb-8 font-inter text-center flex items-center justify-center">
+                <GraduationCap className="w-7 h-7 mr-3 text-blue-300" /> Education
               </h3>
-              <ul className="list-disc list-inside text-lg text-gray-200 space-y-2 font-inter pl-4">
-                {aboutContent.qualifications.map((item, index) => (
-                  <li key={index}>{item}</li>
-                ))}
-              </ul>
+              <Timeline items={qualifications} />
             </AnimatedContent>
           </div>
-        ) : null}
+        )}
 
         {/* Earlier Research Experience Section */}
         {experience.length > 0 && (
           <div className="mt-8 pt-8 border-t border-gray-700">
             <AnimatedContent delay={450}>
-              <h3 className="text-3xl font-bold text-gray-100 mb-6 font-inter text-center flex items-center justify-center">
-                <Briefcase className="w-8 h-8 mr-2 text-blue-300" /> Earlier Research Experience
+              <h3 className="text-3xl font-bold text-gray-100 mb-8 font-inter text-center flex items-center justify-center">
+                <Briefcase className="w-7 h-7 mr-3 text-blue-300" /> Earlier Research Experience
               </h3>
-              <ul className="list-disc list-inside text-lg text-gray-200 space-y-2 font-inter pl-4">
-                {experience.map((item, index) => (
-                  <li key={index}>{item}</li>
-                ))}
-              </ul>
+              <Timeline items={experience} />
             </AnimatedContent>
           </div>
         )}
@@ -781,7 +789,7 @@ const About = () => {
           <div className="mt-8 pt-8 border-t border-gray-700">
             <AnimatedContent delay={500}>
               <h3 className="text-3xl font-bold text-gray-100 mb-6 font-inter text-center flex items-center justify-center">
-                <Award className="w-8 h-8 mr-2 text-yellow-300" /> Awards & Recognition
+                <Award className="w-7 h-7 mr-3 text-yellow-300" /> Awards & Recognition
               </h3>
               <ul className="list-disc list-inside text-lg text-gray-200 space-y-2 font-inter pl-4">
                 {aboutContent.awards.map((item, index) => (
@@ -797,7 +805,7 @@ const About = () => {
           <div className="mt-8 pt-8 border-t border-gray-700">
             <AnimatedContent delay={600}>
               <h3 className="text-3xl font-bold text-gray-100 mb-6 font-inter text-center flex items-center justify-center">
-                <BookOpen className="w-8 h-8 mr-2 text-purple-300" /> Selected Publications
+                <BookOpen className="w-7 h-7 mr-3 text-purple-300" /> Selected Publications
               </h3>
               <ul className="list-disc list-inside text-lg text-gray-200 space-y-3 font-inter pl-4">
                 {aboutContent.publications.map((pub, index) => (
@@ -815,7 +823,7 @@ const About = () => {
           <div className="mt-8 pt-8 border-t border-gray-700">
             <AnimatedContent delay={700}>
               <h3 className="text-3xl font-bold text-gray-100 mb-6 font-inter text-center flex items-center justify-center">
-                <Calendar className="w-8 h-8 mr-2 text-green-300" /> Conferences & Workshops
+                <Calendar className="w-7 h-7 mr-3 text-green-300" /> Conferences & Workshops
               </h3>
               <ul className="list-disc list-inside text-lg text-gray-200 space-y-2 font-inter pl-4">
                 {aboutContent.conferences.map((item, index) => (
@@ -831,7 +839,7 @@ const About = () => {
           <div className="mt-8 pt-8 border-t border-gray-700">
             <AnimatedContent delay={700}>
               <h3 className="text-3xl font-bold text-gray-100 mb-6 font-inter text-center flex items-center justify-center">
-                <StarIcon className="w-6 h-6 mr-2 text-gray-100" /> Activities & Volunteering
+                <StarIcon className="w-7 h-7 mr-3 text-yellow-300" /> Activities & Volunteering
               </h3>
               <ul className="list-disc list-inside text-lg text-gray-200 space-y-2 font-inter pl-4">
                 {activities.map((item, index) => (
@@ -850,11 +858,11 @@ const About = () => {
 const Skills = () => {
   // Skill groups come from content.js (as on your CV)
   const icons = {
-    testing: <Wrench className="w-20 h-20 text-yellow-400" />,
-    processing: <Flask className="w-20 h-20 text-blue-400" />,
-    microscopy: <Microscope className="w-20 h-20 text-green-400" />,
-    analysis: <AtomIcon className="w-6 h-6 text-gray-100" />, // same size as the other icons here
-    software: <Laptop className="w-20 h-20 text-purple-400" />,
+    testing: <Wrench className="w-10 h-10 text-yellow-400" />,
+    processing: <Flask className="w-10 h-10 text-blue-400" />,
+    microscopy: <Microscope className="w-10 h-10 text-green-400" />,
+    analysis: <AtomIcon className="w-10 h-10 text-pink-400" />,
+    software: <Laptop className="w-10 h-10 text-purple-400" />,
   };
   const categories = expertise.map((group) => ({ ...group, icon: icons[group.icon] || icons.analysis }));
 
@@ -866,10 +874,10 @@ const Skills = () => {
             My Expertise
           </h2>
         </AnimatedContent>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="flex flex-wrap justify-center gap-8">
           {categories.map((category, index) => (
-            <AnimatedContent key={index} delay={200 + index * 100}>
-              <div className="bg-gray-900 p-8 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 transform hover:scale-105 border border-gray-700">
+            <AnimatedContent key={index} delay={200 + index * 100} className="w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.334rem)]">
+              <div className="h-full bg-gray-900 p-8 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 transform hover:scale-105 border border-gray-700">
                 <div className="flex flex-col items-center mb-6">
                   {/* Circular background for the icon */}
                   <div className="bg-gray-700 p-4 rounded-full mb-4 flex items-center justify-center">
@@ -1191,9 +1199,9 @@ const App = () => {
   return (
     <div className="font-sans antialiased text-gray-100 bg-gray-950 min-h-screen">
       {/* The old inline <style> block (Google Fonts + full-height rules) now lives in index.css */}
-      <Navbar setCurrentPage={setCurrentPage} />
+      <Navbar setCurrentPage={setCurrentPage} currentPage={currentPage} />
 
-      <main className="min-h-screen pt-24">
+      <main className="min-h-screen pt-[72px]">
         {renderPage()}
       </main>
 

@@ -70,16 +70,40 @@ export const research = [
   },
 ];
 
-// About page → Education (as on your CV)
+// About page → Education (as on your CV). Shown as a timeline: title, dates,
+// place, then optional detail and supervisor lines.
 export const qualifications = [
-  'PhD in Materials Engineering, Indian Institute of Science (IISc), Bengaluru (Aug 2024 – present), CGPA 9.3/10',
-  'B.Tech in Metallurgical and Materials Engineering, Maulana Azad National Institute of Technology (MANIT), Bhopal (Jun 2020 – May 2024), CGPA 9.09/10',
+  {
+    title: 'PhD in Materials Engineering',
+    place: 'Indian Institute of Science (IISc), Bengaluru',
+    dates: 'Aug 2024 – present',
+    detail: 'CGPA 9.3/10',
+    supervisor: 'Dr. Ankur Chauhan',
+  },
+  {
+    title: 'B.Tech in Metallurgical and Materials Engineering',
+    place: 'Maulana Azad National Institute of Technology (MANIT), Bhopal',
+    dates: 'Jun 2020 – May 2024',
+    detail: 'CGPA 9.09/10',
+  },
 ];
 
-// About page → Earlier Research Experience (as on your CV)
+// About page → Earlier Research Experience (as on your CV), same layout
 export const experience = [
-  'B.Tech major project, MANIT Bhopal (Jul 2023 – May 2024): PZT piezoelectric ceramics made by the powder metallurgy route, characterised by XRD, FTIR, Raman spectroscopy and mapping, and SEM–EDS. Supervisor: Dr. C. Sasikumar.',
-  'Research intern, CSIR-AMPRI, Bhopal (May – Jul 2023): compression behaviour of closed- and open-cell metallic foams and honeycomb structures. Supervisor: Dr. D. P. Mondal.',
+  {
+    title: 'B.Tech major project: PZT piezoelectric ceramics',
+    place: 'MANIT Bhopal',
+    dates: 'Jul 2023 – May 2024',
+    detail: 'Made PZT by the powder metallurgy route and characterised it by XRD, FTIR, Raman spectroscopy and mapping, and SEM–EDS.',
+    supervisor: 'Dr. C. Sasikumar',
+  },
+  {
+    title: 'Research internship: metallic foams and honeycomb structures',
+    place: 'CSIR-AMPRI, Bhopal',
+    dates: 'May – Jul 2023',
+    detail: 'Compared the compression behaviour of closed- and open-cell metallic foams with honeycomb structures.',
+    supervisor: 'Dr. D. P. Mondal',
+  },
 ];
 
 // About page → Awards & Recognition
