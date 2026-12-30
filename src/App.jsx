@@ -1137,66 +1137,87 @@ const Publications = () => {
             <FileText className="w-9 h-9 mr-3 text-cyan-300" /> My Publications
           </h2>
         </AnimatedContent>
-        <div className="space-y-8">
-          {publications.map((pub, index) => (
+        <div className="space-y-12">
+          {publications.map((pub, index) => {
+            // The text box alternates sides: left for the 1st, 3rd... paper, right for the 2nd, 4th...
+            const boxRight = index % 2 === 1;
+            const background = pub.background || pub.image;
+            return (
             <AnimatedContent key={index} delay={200 + index * 100}>
-              <div className="bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-700 hover:shadow-xl transition-shadow duration-300">
-                {/* The paper's picture beside its details on laptops, above them on phones */}
-                <div className="lg:flex lg:items-start lg:gap-8">
+              <article className="group relative overflow-hidden rounded-2xl border border-gray-700 shadow-2xl bg-gray-900">
+                {/* The paper's picture: fills the whole panel on laptops, a banner on top on phones */}
+                {background ? (
+                  <div className="relative h-52 sm:h-72 lg:absolute lg:inset-0 lg:h-auto overflow-hidden" aria-hidden="true">
+                    <img
+                      src={`${base}${background}`}
+                      alt=""
+                      loading="lazy"
+                      className={`absolute inset-0 w-full h-full object-cover ${boxRight ? 'lg:object-left' : 'lg:object-right'} scale-[1.03] lg:blur-[1.5px] saturate-[1.15] transition-transform duration-700 ease-out group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-[1.03]`}
+                    />
+                    {/* Darkens the picture behind the text box so the text stays easy to read */}
+                    <div className={`hidden lg:block absolute inset-0 ${boxRight ? 'bg-gradient-to-l' : 'bg-gradient-to-r'} from-gray-950/80 via-gray-950/30 to-transparent`} />
+                    {/* On phones the banner fades into the panel below it */}
+                    <div className="lg:hidden absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-gray-900 to-transparent" />
+                  </div>
+                ) : (
+                  <div className="hidden lg:block absolute inset-0 bg-gradient-to-br from-gray-800 to-gray-950" aria-hidden="true" />
+                )}
+
+                {/* "View figure": opens the full picture, in the corner away from the text box */}
                 {pub.image && (
-                  <figure className="mb-5 lg:mb-0 lg:w-1/3 shrink-0">
-                    <a href={`${base}${pub.image}`} target="_blank" rel="noopener" className="block group" aria-label="Open the picture full size">
-                      <img
-                        src={`${base}${pub.image}`}
-                        alt={pub.imageCaption || `Picture from “${pub.title}”`}
-                        loading="lazy"
-                        className="w-full h-auto rounded-lg border border-gray-700 group-hover:border-blue-400 transition-colors duration-200"
-                      />
-                    </a>
-                    {pub.imageCaption && (
-                      <figcaption className="mt-2 text-sm text-gray-400 font-inter">{pub.imageCaption}</figcaption>
+                  <a
+                    href={`${base}${pub.image}`}
+                    target="_blank"
+                    rel="noopener"
+                    title={pub.imageCaption || 'View figure'}
+                    className={`absolute z-20 top-3 right-3 lg:top-auto lg:bottom-5 ${boxRight ? 'lg:left-5 lg:right-auto' : 'lg:right-5'} inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/60 text-white text-sm font-semibold backdrop-blur-sm hover:bg-black/80 transition-colors duration-200 font-inter`}
+                  >
+                    <Microscope className="w-4 h-4" /> View figure
+                  </a>
+                )}
+
+                {/* The text box, floating over the picture */}
+                <div className={`relative z-10 -mt-12 mx-3 mb-3 sm:mx-6 sm:mb-6 lg:m-0 lg:p-10 xl:p-12 lg:flex ${boxRight ? 'lg:justify-end' : 'lg:justify-start'}`}>
+                  <div className="lg:w-[58%] bg-gray-800/90 backdrop-blur-md border border-gray-700 rounded-xl p-6 lg:p-8 shadow-2xl">
+                    <h3 className="text-xl md:text-2xl font-semibold text-gray-100 mb-2 font-inter leading-snug">
+                      {safeUrl(pub.link) ? (
+                        <a href={safeUrl(pub.link)} target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">
+                          {pub.title}
+                        </a>
+                      ) : (
+                        <span className="text-blue-400">{pub.title}</span>
+                      )}
+                    </h3>
+                    <p className="text-gray-300 text-md mb-2 font-inter">
+                      {pub.authors && <><span className="font-medium">{pub.authors}</span>. </>}{formatCitation(pub)}
+                    </p>
+                    {pub.summary && (
+                      <div className="mt-4 border-l-4 border-blue-400 pl-4">
+                        <p className="text-sm font-semibold text-blue-300 mb-1 font-inter">In brief</p>
+                        <p className="text-gray-200 leading-relaxed font-inter">{pub.summary}</p>
+                      </div>
                     )}
-                  </figure>
-                )}
-                <div className="min-w-0 flex-1">
-                <h3 className="text-xl font-semibold text-gray-100 mb-2 font-inter">
-                  {safeUrl(pub.link) ? (
-                    <a href={safeUrl(pub.link)} target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">
-                      {pub.title}
-                    </a>
-                  ) : (
-                    <span className="text-blue-400">{pub.title}</span>
-                  )}
-                </h3>
-                <p className="text-gray-300 text-md mb-2 font-inter">
-                  {pub.authors && <><span className="font-medium">{pub.authors}</span>. </>}{formatCitation(pub)}
-                </p>
-                {pub.summary && (
-                  <div className="mt-4 border-l-4 border-blue-400 pl-4">
-                    <p className="text-sm font-semibold text-blue-300 mb-1 font-inter">In brief</p>
-                    <p className="text-gray-200 leading-relaxed font-inter">{pub.summary}</p>
+                    {pub.doi && (
+                      <p className="text-gray-400 text-sm mt-3 font-inter">
+                        DOI: <a href={`https://doi.org/${encodeURI(pub.doi)}`} target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">{pub.doi}</a>
+                      </p>
+                    )}
+                    {pub.keywords && pub.keywords.length > 0 && (
+                      <div className="flex flex-wrap gap-2 mt-3">
+                        {pub.keywords.map((keyword, kIndex) => (
+                          <span key={kIndex} className="bg-gray-700 text-gray-300 text-xs px-2 py-1 rounded-full font-inter">
+                            {keyword}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                    <PaperButtons pub={pub} />
                   </div>
-                )}
-                {pub.doi && (
-                  <p className="text-gray-400 text-sm mt-2 font-inter">
-                    DOI: <a href={`https://doi.org/${encodeURI(pub.doi)}`} target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">{pub.doi}</a>
-                  </p>
-                )}
-                {pub.keywords && pub.keywords.length > 0 && (
-                  <div className="flex flex-wrap gap-2 mt-3">
-                    {pub.keywords.map((keyword, kIndex) => (
-                      <span key={kIndex} className="bg-gray-700 text-gray-300 text-xs px-2 py-1 rounded-full font-inter">
-                        {keyword}
-                      </span>
-                    ))}
-                  </div>
-                )}
                 </div>
-                </div>
-                <PaperButtons pub={pub} />
-              </div>
+              </article>
             </AnimatedContent>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>
