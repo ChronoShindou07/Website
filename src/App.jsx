@@ -1085,7 +1085,8 @@ const PaperCard = ({ pub, pictureLeft }) => {
   return (
     <article className="group relative overflow-hidden rounded-2xl border border-gray-700 shadow-2xl bg-gray-800 lg:grid lg:grid-cols-12">
       {/* The picture: always shown whole as a square (on top on phones). Its inner
-          edge fades into the panel, so the picture and the text merge. */}
+          edge is a faceted "grain boundary" in the panel's colour, so the picture
+          and the text merge. */}
       {pub.image && (
         <div className={`relative overflow-hidden aspect-square lg:col-span-5 lg:self-stretch ${pictureLeft ? 'lg:order-first' : 'lg:order-last'}`}>
           <img
@@ -1094,8 +1095,26 @@ const PaperCard = ({ pub, pictureLeft }) => {
             loading="lazy"
             className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
           />
-          <div className="lg:hidden absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-gray-800 to-transparent pointer-events-none" aria-hidden="true" />
-          <div className={`hidden lg:block absolute inset-0 ${pictureLeft ? 'bg-gradient-to-l' : 'bg-gradient-to-r'} from-gray-800 via-gray-800/0 via-[18%] to-transparent pointer-events-none`} aria-hidden="true" />
+          {/* Faceted "grain boundary" edge where the picture meets the details: a
+              see-through layer behind a solid one, in the panel's colour */}
+          <svg
+            className="lg:hidden absolute inset-x-0 -bottom-px w-full h-6 pointer-events-none"
+            viewBox="0 0 1000 100"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path className="fill-gray-800" fillOpacity="0.45" d="M0,100 L0,24 L80,44 L150,12 L240,38 L320,16 L400,46 L470,10 L560,34 L640,8 L730,40 L800,18 L890,48 L1000,22 L1000,100 Z" />
+            <path className="fill-gray-800" d="M0,100 L0,56 L90,72 L170,46 L260,70 L330,52 L420,78 L500,48 L575,66 L660,42 L750,70 L820,54 L905,76 L1000,58 L1000,100 Z" />
+          </svg>
+          <svg
+            className={`hidden lg:block absolute inset-y-0 h-full w-[12%] pointer-events-none ${pictureLeft ? '-right-px -scale-x-100' : '-left-px'}`}
+            viewBox="0 0 100 1000"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path className="fill-gray-800" fillOpacity="0.45" d="M0,0 L84,0 L64,110 L90,200 L58,300 L80,380 L54,470 L88,560 L66,650 L94,730 L62,830 L82,910 L70,1000 L0,1000 Z" />
+            <path className="fill-gray-800" d="M0,0 L56,0 L38,90 L64,170 L32,260 L50,330 L26,420 L58,500 L42,575 L70,660 L36,750 L54,820 L28,905 L48,1000 L0,1000 Z" />
+          </svg>
           <a
             href={`${base}${pub.image}`}
             target="_blank"
