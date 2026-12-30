@@ -109,8 +109,8 @@ export const expertise = [
   { name: 'Mechanical Testing', icon: 'testing', skills: ['Tensile', 'Strain-controlled low-cycle fatigue (LCF)', 'In situ corrosion-fatigue LCF', 'Creep', 'Compression'] },
   { name: 'Processing', icon: 'processing', skills: ['Casting and homogenisation', 'Rolling: cold, cross-, cryogenic and hot', 'Heat treatment (T6, ageing)', 'Powder metallurgy'] },
   { name: 'Electron Microscopy', icon: 'microscopy', skills: ['SEM', 'EBSD', 'TEM (g·b and inside–outside contrast analysis)', 'HR-STEM', 'HAADF-STEM', 'EDS', 'FIB lift-out'] },
-  { name: 'Other Techniques', icon: 'analysis', skills: ['XRD (phase and texture)', 'FTIR', 'Raman spectroscopy and mapping', 'DSC'] },
-  { name: 'Software', icon: 'software', skills: ['Python (machine learning, SHAP)', 'OIM Analysis', 'ATEX', 'ImageJ', 'Origin', 'Minitab', "X'Pert HighScore", 'MS Office'] },
+  { name: 'Other Techniques', icon: 'analysis', skills: ['XRD (phase and texture)', 'FTIR', 'Raman spectroscopy and mapping', 'DSC', 'Finite element modelling (FEM)'] },
+  { name: 'Software', icon: 'software', skills: ['Python (machine learning, SHAP)', 'MATLAB', 'OIM Analysis', 'ATEX', 'ImageJ', 'Origin', 'Minitab', "X'Pert HighScore", 'LaTeX', 'Git/GitHub'] },
 ];
 
 // Publications page, and "Selected Publications" on the About page.
