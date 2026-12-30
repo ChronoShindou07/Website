@@ -38,6 +38,17 @@ const formatCitation = (pub) => {
   return text ? `${text}.` : '';
 };
 
+// Your name, shown highlighted wherever it appears in a publication's author list
+const MY_NAME = 'Golu Gehlot';
+const highlightAuthors = (authors) =>
+  authors.split(MY_NAME).flatMap((part, i) => (i === 0 ? [part] : [<span key={i} className="font-semibold text-gray-100">{MY_NAME}</span>, part]));
+
+// Everything in the citation after the journal name, e.g. ", Article 193395 (2026)."
+const citationAfterJournal = (pub) => {
+  const full = formatCitation(pub);
+  return pub.journal && full.startsWith(pub.journal) ? full.slice(pub.journal.length) : full;
+};
+
 // Only allow normal https links from content.js.
 const safeUrl = (url) => (typeof url === 'string' && /^https:\/\//.test(url) ? url : undefined);
 
@@ -1101,33 +1112,38 @@ const PaperCard = ({ pub, pictureLeft }) => {
 
       {/* The paper's details, directly on the panel */}
       <div className={`relative px-6 pb-6 pt-2 sm:px-8 sm:pb-8 lg:p-10 lg:flex lg:flex-col lg:justify-center ${pub.image ? 'lg:col-span-7' : 'lg:col-span-12'} ${pictureLeft ? 'lg:order-last' : 'lg:order-first'}`}>
-        <h3 className="text-xl md:text-2xl font-semibold text-gray-100 mb-2 font-inter leading-snug">
+        {/* Text colours: near-white title, soft grey details with your name highlighted,
+            the journal in italics, and muted amber for the "In brief" accent */}
+        <h3 className="text-xl md:text-2xl font-semibold text-gray-50 mb-3 font-inter leading-snug">
           {safeUrl(pub.link) ? (
-            <a href={safeUrl(pub.link)} target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">
+            <a href={safeUrl(pub.link)} target="_blank" rel="noopener noreferrer" className="hover:text-blue-300 underline-offset-4 decoration-blue-300/60 hover:underline transition-colors duration-200">
               {pub.title}
             </a>
           ) : (
-            <span className="text-blue-400">{pub.title}</span>
+            pub.title
           )}
         </h3>
-        <p className="text-gray-300 text-md mb-2 font-inter">
-          {pub.authors && <><span className="font-medium">{pub.authors}</span>. </>}{formatCitation(pub)}
+        {pub.authors && (
+          <p className="text-gray-400 font-inter">{highlightAuthors(pub.authors)}</p>
+        )}
+        <p className="text-gray-400 text-sm mt-1 font-inter">
+          {pub.journal && <em className="text-gray-300">{pub.journal}</em>}{citationAfterJournal(pub)}
         </p>
         {pub.summary && (
-          <div className="mt-3 border-l-4 border-blue-400 pl-4">
-            <p className="text-sm font-semibold text-blue-300 mb-1 font-inter">In brief</p>
-            <p className="text-gray-200 leading-relaxed font-inter">{pub.summary}</p>
+          <div className="mt-5 border-l-2 border-green-400/70 pl-4">
+            <p className="text-sm font-semibold text-green-300 mb-1 font-inter">In brief</p>
+            <p className="text-gray-300 leading-relaxed font-inter">{pub.summary}</p>
           </div>
         )}
         {pub.doi && (
-          <p className="text-gray-400 text-sm mt-3 font-inter">
-            DOI: <a href={`https://doi.org/${encodeURI(pub.doi)}`} target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">{pub.doi}</a>
+          <p className="text-gray-400 text-sm mt-4 font-inter">
+            DOI <a href={`https://doi.org/${encodeURI(pub.doi)}`} target="_blank" rel="noopener noreferrer" className="ml-1 text-gray-300 underline decoration-gray-600 underline-offset-2 hover:text-blue-300 hover:decoration-blue-300 transition-colors duration-200">{pub.doi}</a>
           </p>
         )}
         {pub.keywords && pub.keywords.length > 0 && (
           <div className="flex flex-wrap gap-2 mt-3">
             {pub.keywords.map((keyword, kIndex) => (
-              <span key={kIndex} className="bg-gray-700 text-gray-300 text-xs px-2 py-1 rounded-full font-inter">
+              <span key={kIndex} className="border border-gray-600 text-gray-300 text-xs px-2.5 py-1 rounded-full font-inter">
                 {keyword}
               </span>
             ))}
