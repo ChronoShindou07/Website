@@ -1,13 +1,18 @@
 /* ── Page basics ─────────────────────────────────────────────────────────
-   The site is dark-only. Matching the page background stops a white or grey
-   flash when a phone or trackpad "bounces" past the top or bottom. */
+   Dark by default; visitors can switch to light with the sun/moon button
+   (the colours for both are set in tailwind.config.js). Matching the page
+   background stops a flash when a phone or trackpad "bounces" past the top
+   or bottom. */
 :root {
   color-scheme: dark;
-  background-color: #020617; /* same as the site background (Ocean & Amber scheme) */
+  background-color: rgb(var(--gray-950)); /* same as the site background */
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+html[data-theme="light"] {
+  color-scheme: light;
 }
 
 /* ── Tailwind ────────────────────────────────────────────────────────────
@@ -18,6 +23,12 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Light mode: the large shadows made for the dark design look heavy on a
+   light page, so they are softer and shorter there. */
+html[data-theme="light"] .shadow-2xl {
+  --tw-shadow: 0 16px 32px -16px rgb(15 23 42 / 0.25);
+}
 
 /* ── Moved from the <style> tag in App.jsx ───────────────────────────────
    The Inter font is now stored in the site itself (see main.jsx) instead of

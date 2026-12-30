@@ -108,7 +108,11 @@ function sitePages() {
       outDir = config.build.outDir;
     },
     transformIndexHtml(html) {
-      return replaceHead(html, PAGES.home, 'home');
+      // public/theme.js sets light or dark before the page is drawn
+      return replaceHead(html, PAGES.home, 'home').replace(
+        '<!-- theme-script -->',
+        `<script src="${BASE}theme.js"></script>`
+      );
     },
     writeBundle() {
       const home = readFileSync(join(outDir, 'index.html'), 'utf8');

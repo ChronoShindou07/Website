@@ -84,6 +84,16 @@ const usePrefersReducedMotion = () => {
 };
 
 // Importing icons from lucide-react (simulated for Canvas environment)
+const Sun = (props) => (
+  <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+  </svg>
+);
+const Moon = (props) => (
+  <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+  </svg>
+);
 const Home = (props) => (
   <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
@@ -270,6 +280,31 @@ const LogoMark = ({ className = '' }) => (
   </svg>
 );
 
+// Light / dark switch. Dark is the default; the choice is remembered in this
+// browser only (public/theme.js applies it before the page is drawn).
+const ThemeToggle = () => {
+  const [light, setLight] = useState(() => document.documentElement.dataset.theme === 'light');
+
+  const toggle = () => {
+    const next = !light;
+    setLight(next);
+    if (next) document.documentElement.dataset.theme = 'light';
+    else delete document.documentElement.dataset.theme;
+    try {
+      localStorage.setItem('theme', next ? 'light' : 'dark');
+    } catch {
+      // Storage blocked: the switch still works until the page is closed
+    }
+  };
+
+  const label = light ? 'Switch to dark mode' : 'Switch to light mode';
+  return (
+    <button type="button" onClick={toggle} aria-label={label} title={label} className="p-2 -m-2 text-gray-200 hover:text-blue-400 transition duration-300">
+      {light ? <Moon className="w-5 h-5" /> : <Sun className="w-5 h-5" />}
+    </button>
+  );
+};
+
 // Navbar Component
 const Navbar = ({ setCurrentPage, currentPage }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -301,8 +336,14 @@ const Navbar = ({ setCurrentPage, currentPage }) => {
           )}
         </div>
 
-        <div className="md:hidden">
-          <button onClick={() => setIsOpen(!isOpen)} className="text-gray-200 focus:outline-none">
+        {/* Light / dark switch on the right (same width as the logo, so the menu stays centred) */}
+        <div className="hidden md:flex w-11 justify-end">
+          <ThemeToggle />
+        </div>
+
+        <div className="md:hidden flex items-center gap-5">
+          <ThemeToggle />
+          <button onClick={() => setIsOpen(!isOpen)} aria-label={isOpen ? 'Close menu' : 'Open menu'} aria-expanded={isOpen} className="text-gray-200 focus:outline-none">
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
               {isOpen ? (
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
@@ -550,18 +591,18 @@ const Hero = ({ setCurrentPage }) => {
 
                 {/* Main Hero Content: large centred box over the photos (original design) */}
                 <AnimatedContent delay={0} className="w-full relative z-10">
-                    <div className="bg-gray-800 bg-opacity-80 p-6 md:p-12 rounded-xl max-w-5xl mx-auto shadow-2xl backdrop-blur-sm text-white text-center border border-gray-700">
+                    <div className="bg-gray-800 bg-opacity-80 p-6 md:p-12 rounded-xl max-w-5xl mx-auto shadow-2xl backdrop-blur-sm text-gray-50 text-center border border-gray-700">
                         <AnimatedContent delay={100}>
                             <p className="text-lg text-blue-300 font-semibold mb-2 font-inter">Materials Engineering PhD student</p>
                         </AnimatedContent>
                         <AnimatedContent delay={200}>
-                            <h1 className="text-4xl md:text-6xl font-extrabold leading-tight mb-4 font-inter text-white">
+                            <h1 className="text-4xl md:text-6xl font-extrabold leading-tight mb-4 font-inter text-gray-50">
                                 Innovating at the <span className="text-blue-200">Atomic Scale</span>
                             </h1>
                         </AnimatedContent>
                         <AnimatedContent delay={300}>
                             <p className="text-lg md:text-2xl mb-8 font-inter text-gray-200">
-                                I am <span className="font-semibold text-white">Golu Gehlot</span>, passionate about developing and characterizing advanced materials for a sustainable future.
+                                I am <span className="font-semibold text-gray-50">Golu Gehlot</span>, passionate about developing and characterizing advanced materials for a sustainable future.
                             </p>
                         </AnimatedContent>
                         <AnimatedContent delay={400}>
@@ -586,7 +627,7 @@ const Hero = ({ setCurrentPage }) => {
 
             {/* SECTION 2: Latest News (items in content.js; the four most recent are shown) */}
             {latestNews.length > 0 && (
-            <div className="relative z-10 flex items-center justify-center px-4 pt-12 md:pt-16 bg-gray-950">
+            <div className="relative z-10 flex items-center justify-center px-4 py-12 md:py-16 bg-gray-950">
                 <AnimatedContent delay={0} className="w-full">
                     <div className="p-6 max-w-6xl mx-auto rounded-xl shadow-2xl bg-gray-800 bg-opacity-95 backdrop-blur-md border border-gray-700">
                         <h2 className="text-4xl font-bold text-gray-100 mb-6 font-inter">
@@ -621,8 +662,10 @@ const Hero = ({ setCurrentPage }) => {
             </div>
             )}
 
-            {/* SECTION 3: Brief Expertise & Research Highlights (on homepage) */}
-            <div className="relative z-10 flex items-center justify-center px-4 py-12 md:py-16 bg-gray-950">
+            {/* SECTION 3: Brief Expertise & Research Highlights (on homepage).
+                No top padding after the news box: its own bottom padding makes the gap,
+                so this section doesn't cover the news box's shadow. */}
+            <div className={`relative z-10 flex items-center justify-center px-4 ${latestNews.length > 0 ? 'pt-0' : 'pt-12 md:pt-16'} pb-12 md:pb-16 bg-gray-950`}>
                 <AnimatedContent delay={0} className="w-full">
                     <div className="p-6 max-w-6xl mx-auto rounded-xl shadow-2xl bg-gray-800 bg-opacity-95 backdrop-blur-md border border-gray-700">
                         <AnimatedContent delay={100}>
@@ -797,7 +840,7 @@ const About = () => {
               {safeUrl(links.discord) && (<a href={safeUrl(links.discord)} aria-label="Discord" title="Discord" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-blue-400 transition-colors">
                 <Discord className="w-8 h-8" />
               </a>)}
-              {safeUrl(links.webnovel) && (<a href={safeUrl(links.webnovel)} aria-label="WebNovel" title="WebNovel" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">
+              {safeUrl(links.webnovel) && (<a href={safeUrl(links.webnovel)} aria-label="WebNovel" title="WebNovel" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-gray-50 transition-colors">
                 <WebNovel className="w-8 h-8" />
               </a>)}
               {safeUrl(links.superprof) && (<a href={safeUrl(links.superprof)} aria-label="Superprof" title="Superprof" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-blue-400 transition-colors">
@@ -1234,28 +1277,28 @@ const Contact = () => {
 // Footer Component
 const Footer = () => {
   return (
-    <footer className="bg-gray-900 text-white py-8 px-6 text-center rounded-t-xl">
+    <footer className="bg-gray-900 text-gray-50 py-8 px-6 text-center rounded-t-xl">
       <div className="container mx-auto">
         <p className="text-lg mb-4 font-inter">
           &copy; {new Date().getFullYear()} Golu Gehlot. All rights reserved.
         </p>
         <div className="flex justify-center space-x-6">
-          {safeUrl(links.github) && (<a href={safeUrl(links.github)} aria-label="GitHub" title="GitHub" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">
+          {safeUrl(links.github) && (<a href={safeUrl(links.github)} aria-label="GitHub" title="GitHub" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-gray-50 transition-colors">
             <Github className="w-7 h-7" />
           </a>)}
-          {safeUrl(links.linkedin) && (<a href={safeUrl(links.linkedin)} aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">
+          {safeUrl(links.linkedin) && (<a href={safeUrl(links.linkedin)} aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-gray-50 transition-colors">
             <Linkedin className="w-7 h-7" />
           </a>)}
-          {safeUrl(links.scholar) && (<a href={safeUrl(links.scholar)} aria-label="Google Scholar" title="Google Scholar" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">
+          {safeUrl(links.scholar) && (<a href={safeUrl(links.scholar)} aria-label="Google Scholar" title="Google Scholar" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-gray-50 transition-colors">
             <ScholarIcon className="w-7 h-7" />
           </a>)}
-          {safeUrl(links.orcid) && (<a href={safeUrl(links.orcid)} aria-label="ORCID" title="ORCID" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">
+          {safeUrl(links.orcid) && (<a href={safeUrl(links.orcid)} aria-label="ORCID" title="ORCID" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-gray-50 transition-colors">
             <IdCardIcon className="w-7 h-7" />
           </a>)}
           {safeUrl(links.discord) && (<a href={safeUrl(links.discord)} aria-label="Discord" title="Discord" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-blue-400 transition-colors">
             <Discord className="w-7 h-7" />
           </a>)}
-          {safeUrl(links.webnovel) && (<a href={safeUrl(links.webnovel)} aria-label="WebNovel" title="WebNovel" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">
+          {safeUrl(links.webnovel) && (<a href={safeUrl(links.webnovel)} aria-label="WebNovel" title="WebNovel" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-gray-50 transition-colors">
             <WebNovel className="w-7 h-7" />
           </a>)}
           {safeUrl(links.superprof) && (<a href={safeUrl(links.superprof)} aria-label="Superprof" title="Superprof" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-blue-400 transition-colors">

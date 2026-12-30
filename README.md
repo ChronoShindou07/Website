@@ -11,6 +11,9 @@ without Firebase and without anything loaded from outside servers.
   four most recent.
 - **Page titles and the descriptions Google shows:** in **`src/pages.js`**.
 - **Other text on the pages:** in **`src/App.jsx`**.
+- **Colours:** `tailwind.config.js` sets both the dark look (the default)
+  and the light look visitors get with the sun/moon button. Their choice is
+  remembered in their own browser only (`public/theme.js`).
 - **Photos:** `public/images/`. Remove location data from new photos before
   adding them (Windows: right-click → Properties → Details →
   *Remove Properties and Personal Information*).
