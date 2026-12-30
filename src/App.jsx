@@ -1054,9 +1054,12 @@ const Skills = () => {
   );
 };
 
-// "Abstract" and "Cite" buttons under a publication. Abstract shows the paper's
-// abstract; Cite shows its BibTeX entry, ready to copy. One opens at a time.
-const PaperButtons = ({ pub }) => {
+const pillButton = 'inline-flex items-center px-4 py-1.5 rounded-full border border-gray-600 text-sm font-semibold text-gray-200 hover:border-blue-400 hover:text-blue-400 transition-colors duration-200 font-inter';
+
+// One paper on the Publications page: its picture on one side (pictureLeft
+// alternates it), its details merged into the panel beside it, and the
+// Abstract / Cite text opening full width underneath.
+const PaperCard = ({ pub, pictureLeft }) => {
   const [open, setOpen] = useState(''); // '', 'abstract' or 'cite'
   const [status, setStatus] = useState('');
   const preRef = useRef(null);
@@ -1079,35 +1082,98 @@ const PaperButtons = ({ pub }) => {
     }
   };
 
-  const buttonClass = 'inline-flex items-center px-4 py-1.5 rounded-full border border-gray-600 text-sm font-semibold text-gray-200 hover:border-blue-400 hover:text-blue-400 transition-colors duration-200 font-inter';
-
   return (
-    <div className="mt-4">
-      <div className="flex flex-wrap gap-3">
-        {pub.abstract && (
-          <button type="button" className={buttonClass} aria-expanded={open === 'abstract'} onClick={() => toggle('abstract')}>
-            <BookOpen className="w-4 h-4 mr-1.5" />
-            {open === 'abstract' ? 'Hide abstract' : 'Abstract'}
-          </button>
-        )}
-        <button type="button" className={buttonClass} aria-expanded={open === 'cite'} onClick={() => toggle('cite')}>
-          <FileText className="w-4 h-4 mr-1.5" />
-          {open === 'cite' ? 'Hide citation' : 'Cite'}
-        </button>
-      </div>
-      {open === 'abstract' && (
-        <p className="mt-3 bg-gray-900 border border-gray-700 rounded-lg p-4 text-gray-300 leading-relaxed font-inter">{pub.abstract}</p>
-      )}
-      {open === 'cite' && (
-        <div className="mt-3">
-          <pre ref={preRef} className="bg-gray-900 border border-gray-700 rounded-lg p-4 text-sm text-gray-200 whitespace-pre-wrap break-words">{bibtex}</pre>
-          <div className="mt-2 flex items-center gap-3">
-            <button type="button" className={buttonClass} onClick={copy}>Copy BibTeX</button>
-            <span className="text-sm text-gray-400 font-inter" role="status">{status}</span>
-          </div>
+    <article className="group relative overflow-hidden rounded-2xl border border-gray-700 shadow-2xl bg-gray-800 lg:grid lg:grid-cols-12">
+      {/* The picture: always shown whole as a square (on top on phones). Its inner
+          edge fades into the panel, so the picture and the text merge. */}
+      {pub.image && (
+        <div className={`relative overflow-hidden aspect-square lg:col-span-5 lg:self-stretch ${pictureLeft ? 'lg:order-first' : 'lg:order-last'}`}>
+          <img
+            src={`${base}${pub.image}`}
+            alt={pub.imageCaption || `Figure from “${pub.title}”`}
+            loading="lazy"
+            className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          />
+          <div className="lg:hidden absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-gray-800 to-transparent pointer-events-none" aria-hidden="true" />
+          <div className={`hidden lg:block absolute inset-0 ${pictureLeft ? 'bg-gradient-to-l' : 'bg-gradient-to-r'} from-gray-800 via-gray-800/0 via-[18%] to-transparent pointer-events-none`} aria-hidden="true" />
+          <a
+            href={`${base}${pub.image}`}
+            target="_blank"
+            rel="noopener"
+            title={pub.imageCaption || 'View figure'}
+            className={`absolute z-10 top-3 right-3 lg:top-auto lg:bottom-4 lg:right-4 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/60 text-white text-sm font-semibold backdrop-blur-sm hover:bg-black/80 transition-colors duration-200 font-inter`}
+          >
+            <Microscope className="w-4 h-4" /> View figure
+          </a>
         </div>
       )}
-    </div>
+
+      {/* The paper's details, directly on the panel */}
+      <div className={`relative px-6 pb-6 pt-2 sm:px-8 sm:pb-8 lg:p-10 lg:flex lg:flex-col lg:justify-center ${pub.image ? 'lg:col-span-7' : 'lg:col-span-12'} ${pictureLeft ? 'lg:order-last' : 'lg:order-first'}`}>
+        <h3 className="text-xl md:text-2xl font-semibold text-gray-100 mb-2 font-inter leading-snug">
+          {safeUrl(pub.link) ? (
+            <a href={safeUrl(pub.link)} target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">
+              {pub.title}
+            </a>
+          ) : (
+            <span className="text-blue-400">{pub.title}</span>
+          )}
+        </h3>
+        <p className="text-gray-300 text-md mb-2 font-inter">
+          {pub.authors && <><span className="font-medium">{pub.authors}</span>. </>}{formatCitation(pub)}
+        </p>
+        {pub.summary && (
+          <div className="mt-3 border-l-4 border-blue-400 pl-4">
+            <p className="text-sm font-semibold text-blue-300 mb-1 font-inter">In brief</p>
+            <p className="text-gray-200 leading-relaxed font-inter">{pub.summary}</p>
+          </div>
+        )}
+        {pub.doi && (
+          <p className="text-gray-400 text-sm mt-3 font-inter">
+            DOI: <a href={`https://doi.org/${encodeURI(pub.doi)}`} target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">{pub.doi}</a>
+          </p>
+        )}
+        {pub.keywords && pub.keywords.length > 0 && (
+          <div className="flex flex-wrap gap-2 mt-3">
+            {pub.keywords.map((keyword, kIndex) => (
+              <span key={kIndex} className="bg-gray-700 text-gray-300 text-xs px-2 py-1 rounded-full font-inter">
+                {keyword}
+              </span>
+            ))}
+          </div>
+        )}
+        <div className="mt-4 flex flex-wrap gap-3">
+          {pub.abstract && (
+            <button type="button" className={pillButton} aria-expanded={open === 'abstract'} onClick={() => toggle('abstract')}>
+              <BookOpen className="w-4 h-4 mr-1.5" />
+              {open === 'abstract' ? 'Hide abstract' : 'Abstract'}
+            </button>
+          )}
+          <button type="button" className={pillButton} aria-expanded={open === 'cite'} onClick={() => toggle('cite')}>
+            <FileText className="w-4 h-4 mr-1.5" />
+            {open === 'cite' ? 'Hide citation' : 'Cite'}
+          </button>
+        </div>
+      </div>
+
+      {/* Abstract / citation: full width under the picture and details */}
+      {open && (
+        <div className="lg:col-span-12 lg:order-last px-6 pb-6 sm:px-8 sm:pb-8 lg:px-10 lg:pb-10">
+          {open === 'abstract' && (
+            <p className="bg-gray-900 border border-gray-700 rounded-lg p-4 text-gray-300 leading-relaxed font-inter">{pub.abstract}</p>
+          )}
+          {open === 'cite' && (
+            <>
+              <pre ref={preRef} className="bg-gray-900 border border-gray-700 rounded-lg p-4 text-sm text-gray-200 whitespace-pre-wrap break-words">{bibtex}</pre>
+              <div className="mt-2 flex items-center gap-3">
+                <button type="button" className={pillButton} onClick={copy}>Copy BibTeX</button>
+                <span className="text-sm text-gray-400 font-inter" role="status">{status}</span>
+              </div>
+            </>
+          )}
+        </div>
+      )}
+    </article>
   );
 };
 
@@ -1138,86 +1204,12 @@ const Publications = () => {
           </h2>
         </AnimatedContent>
         <div className="space-y-12">
-          {publications.map((pub, index) => {
-            // The text box alternates sides: left for the 1st, 3rd... paper, right for the 2nd, 4th...
-            const boxRight = index % 2 === 1;
-            const background = pub.background || pub.image;
-            return (
+          {publications.map((pub, index) => (
             <AnimatedContent key={index} delay={200 + index * 100}>
-              <article className="group relative overflow-hidden rounded-2xl border border-gray-700 shadow-2xl bg-gray-900">
-                {/* The paper's picture: fills the whole panel on laptops, a banner on top on phones */}
-                {background ? (
-                  <div className="relative h-52 sm:h-72 lg:absolute lg:inset-0 lg:h-auto overflow-hidden" aria-hidden="true">
-                    <img
-                      src={`${base}${background}`}
-                      alt=""
-                      loading="lazy"
-                      className={`absolute inset-0 w-full h-full object-cover ${boxRight ? 'lg:object-left' : 'lg:object-right'} scale-[1.03] lg:blur-[1.5px] saturate-[1.15] transition-transform duration-700 ease-out group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-[1.03]`}
-                    />
-                    {/* Darkens the picture behind the text box so the text stays easy to read */}
-                    <div className={`hidden lg:block absolute inset-0 ${boxRight ? 'bg-gradient-to-l' : 'bg-gradient-to-r'} from-gray-950/80 via-gray-950/30 to-transparent`} />
-                    {/* On phones the banner fades into the panel below it */}
-                    <div className="lg:hidden absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-gray-900 to-transparent" />
-                  </div>
-                ) : (
-                  <div className="hidden lg:block absolute inset-0 bg-gradient-to-br from-gray-800 to-gray-950" aria-hidden="true" />
-                )}
-
-                {/* "View figure": opens the full picture, in the corner away from the text box */}
-                {pub.image && (
-                  <a
-                    href={`${base}${pub.image}`}
-                    target="_blank"
-                    rel="noopener"
-                    title={pub.imageCaption || 'View figure'}
-                    className={`absolute z-20 top-3 right-3 lg:top-auto lg:bottom-5 ${boxRight ? 'lg:left-5 lg:right-auto' : 'lg:right-5'} inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/60 text-white text-sm font-semibold backdrop-blur-sm hover:bg-black/80 transition-colors duration-200 font-inter`}
-                  >
-                    <Microscope className="w-4 h-4" /> View figure
-                  </a>
-                )}
-
-                {/* The text box, floating over the picture */}
-                <div className={`relative z-10 -mt-12 mx-3 mb-3 sm:mx-6 sm:mb-6 lg:m-0 lg:p-10 xl:p-12 lg:flex ${boxRight ? 'lg:justify-end' : 'lg:justify-start'}`}>
-                  <div className="lg:w-[58%] bg-gray-800/90 backdrop-blur-md border border-gray-700 rounded-xl p-6 lg:p-8 shadow-2xl">
-                    <h3 className="text-xl md:text-2xl font-semibold text-gray-100 mb-2 font-inter leading-snug">
-                      {safeUrl(pub.link) ? (
-                        <a href={safeUrl(pub.link)} target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">
-                          {pub.title}
-                        </a>
-                      ) : (
-                        <span className="text-blue-400">{pub.title}</span>
-                      )}
-                    </h3>
-                    <p className="text-gray-300 text-md mb-2 font-inter">
-                      {pub.authors && <><span className="font-medium">{pub.authors}</span>. </>}{formatCitation(pub)}
-                    </p>
-                    {pub.summary && (
-                      <div className="mt-4 border-l-4 border-blue-400 pl-4">
-                        <p className="text-sm font-semibold text-blue-300 mb-1 font-inter">In brief</p>
-                        <p className="text-gray-200 leading-relaxed font-inter">{pub.summary}</p>
-                      </div>
-                    )}
-                    {pub.doi && (
-                      <p className="text-gray-400 text-sm mt-3 font-inter">
-                        DOI: <a href={`https://doi.org/${encodeURI(pub.doi)}`} target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">{pub.doi}</a>
-                      </p>
-                    )}
-                    {pub.keywords && pub.keywords.length > 0 && (
-                      <div className="flex flex-wrap gap-2 mt-3">
-                        {pub.keywords.map((keyword, kIndex) => (
-                          <span key={kIndex} className="bg-gray-700 text-gray-300 text-xs px-2 py-1 rounded-full font-inter">
-                            {keyword}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                    <PaperButtons pub={pub} />
-                  </div>
-                </div>
-              </article>
+              {/* Pictures alternate sides: right for the 1st, 3rd... paper, left for the 2nd, 4th... */}
+              <PaperCard pub={pub} pictureLeft={index % 2 === 1} />
             </AnimatedContent>
-            );
-          })}
+          ))}
         </div>
       </div>
     </section>

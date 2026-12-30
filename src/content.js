@@ -166,11 +166,8 @@ export const publications = [
     summary: 'Tiny scandium–zirconium particles, about 28 nm across, are this aluminium alloy’s main source of strength and barely change during rolling. Cryogenic rolling made the strongest alloy, while hot rolling followed by cryogenic rolling gave the best balance of strength and ductility.',
     // Shown when a visitor presses "Abstract"
     abstract: 'Adding Sc and Zr to Al–Mg–Mn alloys produces stable Al₃(Sc, Zr) nanoprecipitates, but the effects of subsequent rolling on strength and ductility remain unclear. A cast Al–4.71Mg–0.85Mn–1.28Sc–0.56Zr (wt.%) alloy was heat-treated in two steps (HT) and then rolled by four routes: cold rolling (CR), cold cross-rolling (CCR) and cryogenic cross-rolling (CRYOCR), each to ~40% thickness reduction, and hot cross-rolling at 450 °C followed by cryogenic cross-rolling (HR+CRYOCR; ~64% in total). All samples were then annealed at 300 °C. The HT alloy contained coarse primary Al₃(Sc, Zr) particles and coherent ~28 nm L1₂-Al₃(Sc, Zr) nanoprecipitates. These nanoprecipitates remained largely unchanged after rolling and provided the largest strengthening contribution under all conditions via Orowan bypass, as confirmed by dislocation loops around them in post-tensile TEM. Differences in strength between routes therefore arose mainly from the dislocation density retained after annealing. CRYOCR retained more than ten times the dislocation density of the other routes and gave the highest yield strength (~283 MPa), but with lower ductility (~12% elongation). A combined strengthening model reproduced the measured strength ranking. Ductility was controlled mainly by coarse primary particles and casting pores, where damage initiated. Rolling reduced the porosity, except in CRYOCR, and HR+CRYOCR also refined the primary particles, giving the best balance of strength and ductility (~233 MPa, ~19% elongation), although this route also involved the largest total reduction and a hot-working step. Therefore, controlling the retained dislocation density, coarse particles, and pores allows the strength–ductility balance to be tailored.',
-    // Optional pictures (files in public/images):
-    //   background: fills the paper's panel behind its text box (a wide picture works best)
-    //   image: the full figure, opened by the "View figure" button; also used as the
-    //          background if no background is given
-    background: 'images/jallcom-2026-ebsd-maps-wide.jpg',
+    // Optional: a picture from the paper (a file in public/images), shown on one side
+    // of the paper's panel. Square pictures fit best.
     image: 'images/jallcom-2026-ebsd-maps.jpg',
     imageCaption: 'EBSD grain maps after the four rolling routes (CR, CCR, CRYOCR, HR+CRYOCR)',
   },
