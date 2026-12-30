@@ -460,7 +460,7 @@ const Hero = ({ setCurrentPage }) => {
                 <AnimatedContent delay={0} className="w-full relative z-10">
                     <div className="bg-gray-800 bg-opacity-80 p-6 md:p-12 rounded-xl max-w-5xl mx-auto shadow-2xl backdrop-blur-sm text-white text-center border border-gray-700">
                         <AnimatedContent delay={100}>
-                            <p className="text-lg text-blue-300 font-semibold mb-2 font-inter">Materials Sciences PhD student</p>
+                            <p className="text-lg text-blue-300 font-semibold mb-2 font-inter">Materials Science PhD student</p>
                         </AnimatedContent>
                         <AnimatedContent delay={200}>
                             <h1 className="text-4xl md:text-6xl font-extrabold leading-tight mb-4 font-inter text-white">
@@ -558,14 +558,12 @@ const Hero = ({ setCurrentPage }) => {
                             </AnimatedContent>
                             <AnimatedContent delay={300} className="md:w-1/2 text-lg text-gray-200 font-inter space-y-3">
                                 <p>
-                                    Hello! I'm Golu Gehlot, a dedicated Materials Sciences PhD student, at IISc Bangalore.
-                                    I have done my B.tech from MANIT bhopal,2024. My work focuses on understanding
+                                    Hello! I'm Golu Gehlot, a dedicated Materials Science PhD student at IISc Bangalore.
+                                    I completed my B.Tech at MANIT Bhopal in 2024. My work focuses on understanding
                                     the fundamental properties of materials and designing novel ones for advanced applications.
                                 </p>
                                 <p>
-                                    My expertise lies in areas such as <span className="font-semibold text-indigo-300">Deformation mechanism,
-                                    Damage mechanism, Microstructural studies, Mechanical testing (Tensile, creep, and fatigue), and High
-                                     temperature testing </span>.
+                                    My expertise lies in areas such as <span className="font-semibold text-indigo-300">deformation mechanisms, damage mechanisms, microstructural studies, mechanical testing (tensile, creep and fatigue) and high-temperature testing</span>.
 
                                 </p>
                                 <p>
@@ -612,14 +610,12 @@ const About = () => {
           </AnimatedContent>
           <AnimatedContent delay={300} className="md:w-1/2 text-lg text-gray-200 space-y-4 font-inter">
             <p>
-             Hello! I'm Golu Gehlot, a dedicated Materials Sciences PhD student, at IISc Bangalore.
-             I have done my B.tech from MANIT bhopal,2024. My work focuses on understanding
+             Hello! I'm Golu Gehlot, a dedicated Materials Science PhD student at IISc Bangalore.
+             I completed my B.Tech at MANIT Bhopal in 2024. My work focuses on understanding
              the fundamental properties of materials and designing novel ones for advanced applications.
             </p>
             <p>
-             My expertise lies in areas such as <span className="font-semibold text-indigo-300">Deformation mechanism,
-              Damage mechanism, Microstructural studies, Mechanical testing (Tensile, creep, and fatigue), and High
-              temperature testing </span>.
+             My expertise lies in areas such as <span className="font-semibold text-indigo-300">deformation mechanisms, damage mechanisms, microstructural studies, mechanical testing (tensile, creep and fatigue) and high-temperature testing</span>.
             </p>
             <p>
              Beyond the lab, I enjoy exploring new hiking trails,
@@ -763,7 +759,7 @@ const Skills = () => {
     },
     {
       name: "Characterization",
-      skills: ["SEM", "TEM", "FTIR", "Raman Spectroscopy", "XRD", "EBSD", "EDS", "Mechanical testing (Tensile, Creep, and Fatigue)", "Optical microscopy, DSC"],
+      skills: ["SEM", "TEM", "FTIR", "Raman Spectroscopy", "XRD", "EBSD", "EDS", "Mechanical testing (Tensile, Creep, and Fatigue)", "Optical microscopy", "DSC"],
       icon: <Microscope className="w-20 h-20 text-green-400" />, // Reverted to Microscope icon
       alt: "Characterization Icon"
     },
@@ -1037,8 +1033,59 @@ const Footer = () => {
 
 
 // Main App Component
+
+// Each page has its own web address, so it can be linked to directly and the
+// browser's back button and refresh work: .../Website/#/publications etc.
+const PAGES = {
+  home: { hash: '', title: 'Golu Gehlot | Materials Science PhD, IISc Bangalore' },
+  about: { hash: '#/about', title: 'About | Golu Gehlot' },
+  skills: { hash: '#/expertise', title: 'Expertise | Golu Gehlot' },
+  publications: { hash: '#/publications', title: 'Publications | Golu Gehlot' },
+  contact: { hash: '#/contact', title: 'Contact | Golu Gehlot' },
+};
+
+const pageFromHash = (hash) => {
+  const match = Object.keys(PAGES).find((page) => PAGES[page].hash && PAGES[page].hash === hash);
+  return match || 'home';
+};
+
 const App = () => {
-  const [currentPage, setCurrentPage] = useState('home');
+  const [currentPage, setPage] = useState(() => pageFromHash(window.location.hash));
+
+  // Back / forward buttons, or a link with a page address
+  useEffect(() => {
+    const syncWithAddress = () => setPage(pageFromHash(window.location.hash));
+    window.addEventListener('hashchange', syncWithAddress);
+    window.addEventListener('popstate', syncWithAddress);
+    return () => {
+      window.removeEventListener('hashchange', syncWithAddress);
+      window.removeEventListener('popstate', syncWithAddress);
+    };
+  }, []);
+
+  // Every page opens at the top, with its own browser-tab title.
+  // (On this site the #root box scrolls, not the window, so reset all of them.)
+  useEffect(() => {
+    document.title = PAGES[currentPage].title;
+    window.scrollTo(0, 0);
+    for (const el of [document.documentElement, document.body, document.getElementById('root')]) {
+      if (el) el.scrollTop = 0;
+    }
+  }, [currentPage]);
+
+  // Used by the menu and buttons: show the page and update the address bar
+  const setCurrentPage = (page) => {
+    const target = PAGES[page] ? page : 'home';
+    const { hash } = PAGES[target];
+    if (window.location.hash !== hash) {
+      if (hash) {
+        window.location.hash = hash;
+      } else {
+        window.history.pushState(null, '', window.location.pathname + window.location.search);
+      }
+    }
+    setPage(target);
+  };
 
   const renderPage = () => {
     switch (currentPage) {
